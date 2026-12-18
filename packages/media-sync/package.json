@@ -1,0 +1,27 @@
+{
+	"name": "pb-media-sync",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Sync PocketBase uploads to S3-compatible storage with responsive variants and a manifest",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check": "tsc --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"dependencies": {
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@types/node": "^22.19.9",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.0"
+	}
+}
