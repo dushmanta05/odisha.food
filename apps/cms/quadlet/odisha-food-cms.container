@@ -1,0 +1,17 @@
+[Unit]
+Description=Odisha Food PocketBase CMS
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=odisha-food-cms
+Image=localhost/odisha-food-cms:latest
+PublishPort=127.0.0.1:5050:8090
+Volume=odisha-food-cms-data:/pb/pb_data
+AutoUpdate=no
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

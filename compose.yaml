@@ -1,0 +1,13 @@
+services:
+  pocketbase:
+    build:
+      context: ./apps/cms
+      dockerfile: Containerfile
+    image: localhost/odisha-food-cms:dev
+    container_name: odisha-food-cms-dev
+    ports:
+      - "127.0.0.1:${PB_PORT:-5050}:8090"
+    volumes:
+      - ./apps/cms/pb_data:/pb/pb_data:Z
+      - ./apps/cms/pb_migrations:/pb/pb_migrations:Z
+      - ./apps/cms/pb_hooks:/pb/pb_hooks:Z
