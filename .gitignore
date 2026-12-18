@@ -1,1 +1,23 @@
 node_modules/
+dist/
+.astro/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# cms runtime data and uploaded media
+apps/cms/pb_data/
+
+# build swap directory used by local deploy tests
+.www/

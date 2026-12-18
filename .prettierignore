@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+dist
+.astro
+coverage
+test-results
+playwright-report
+apps/cms/pb_data
+apps/cms/pb_migrations
+.www

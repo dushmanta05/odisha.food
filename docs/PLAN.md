@@ -14,20 +14,20 @@ A lightweight, SEO-friendly website showcasing Odisha's culinary heritage: famou
 
 ## Accepted decisions
 
-| Area | Decision | Why |
-| --- | --- | --- |
-| Public site | Astro 6, static output | Zero-JS HTML, best SEO and Core Web Vitals, cheap to host |
-| Interactivity | Svelte 5 islands inside Astro | Svelte ergonomics for map, filters, search without shipping an app shell |
-| Styling | Tailwind CSS v4 + design tokens | Fast iteration with a strict cultural palette and spacing system |
-| Search | Pagefind static index | No search service, tiny client, works on static hosting |
-| CMS | PocketBase (Go single binary, SQLite) | Tiny footprint, built-in admin/auth/roles/media, REST API, simple backups |
-| Database | SQLite only (PocketBase limitation) | Plenty for this scale; Postgres is not supported by PocketBase |
-| Runtime | Rootless Podman + Quadlet/systemd user units | No Docker daemon; matches owner's existing Podman usage |
-| Web server | Existing host Nginx | Owner already runs Nginx and manages certs on the VPS |
-| Media | R2 at Phase 3 via reusable `packages/media-sync` package | Free egress, offloads VPS bandwidth; package can be published for others later |
-| Language | English + Odia names/script at launch | Fastest to launch; full bilingual later |
-| Contributions | Deferred to v2; then anonymous submission, required contributor name, optional link, review, visible credit | Owner is the main contributor for now |
-| Hosting target | 2 GB RAM VPS | Comfortable for PocketBase + static build; GitHub Actions build optional if RAM is tight |
+| Area           | Decision                                                                                                    | Why                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Public site    | Astro 6, static output                                                                                      | Zero-JS HTML, best SEO and Core Web Vitals, cheap to host                                |
+| Interactivity  | Svelte 5 islands inside Astro                                                                               | Svelte ergonomics for map, filters, search without shipping an app shell                 |
+| Styling        | Tailwind CSS v4 + design tokens                                                                             | Fast iteration with a strict cultural palette and spacing system                         |
+| Search         | Pagefind static index                                                                                       | No search service, tiny client, works on static hosting                                  |
+| CMS            | PocketBase (Go single binary, SQLite)                                                                       | Tiny footprint, built-in admin/auth/roles/media, REST API, simple backups                |
+| Database       | SQLite only (PocketBase limitation)                                                                         | Plenty for this scale; Postgres is not supported by PocketBase                           |
+| Runtime        | Rootless Podman + Quadlet/systemd user units                                                                | No Docker daemon; matches owner's existing Podman usage                                  |
+| Web server     | Existing host Nginx                                                                                         | Owner already runs Nginx and manages certs on the VPS                                    |
+| Media          | R2 at Phase 3 via reusable `packages/media-sync` package                                                    | Free egress, offloads VPS bandwidth; package can be published for others later           |
+| Language       | English + Odia names/script at launch                                                                       | Fastest to launch; full bilingual later                                                  |
+| Contributions  | Deferred to v2; then anonymous submission, required contributor name, optional link, review, visible credit | Owner is the main contributor for now                                                    |
+| Hosting target | 2 GB RAM VPS                                                                                                | Comfortable for PocketBase + static build; GitHub Actions build optional if RAM is tight |
 
 ### Alternatives considered
 
