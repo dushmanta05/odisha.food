@@ -1,0 +1,14 @@
+[Unit]
+Description=Reconcile Odisha Food media manifest with R2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=odisha
+Group=odisha
+WorkingDirectory=/opt/odisha.food
+EnvironmentFile=/opt/odisha.food/.env
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node /opt/odisha.food/packages/media-sync/dist/cli.js reconcile --prune
+TimeoutStartSec=30min

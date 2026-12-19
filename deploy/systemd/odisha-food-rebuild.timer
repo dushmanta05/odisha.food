@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Odisha Food CMS for content changes every 2 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Persistent=true
+Unit=odisha-food-rebuild.service
+
+[Install]
+WantedBy=timers.target

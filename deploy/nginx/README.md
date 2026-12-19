@@ -39,6 +39,7 @@ Templates for the host Nginx already running on the VPS. They are not applied au
 
 ## Notes
 
-- Media moves to Cloudflare R2 at Phase 3 (`media.odisha.food`); the `/api/files/` proxy remains useful for local dev and as a fallback.
+- Media moves to Cloudflare R2 at Phase 3 (`media.odisha.food`); the `/api/files/` proxy remains useful for local dev and as a fallback before R2 is enabled (set `MEDIA_BASE_URL=https://media.odisha.food` and point `MEDIA_MANIFEST` at the generated manifest when using R2).
+- When PocketBase runs in rootless Podman, only `127.0.0.1` ports are reachable by Nginx on the host; no firewall changes are needed for `5050`.
 - Add basic auth to `admin.odisha.food.conf` if you want a second gate besides PocketBase login.
 - Nginx serves the `current` symlink written by `scripts/rebuild.sh`; old releases stay under `/var/www/odisha.food/releases/` for quick rollback until pruned.

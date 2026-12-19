@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Odisha Food media reconcile
+
+[Timer]
+OnCalendar=Sun 03:30
+Persistent=true
+Unit=odisha-food-reconcile.service
+
+[Install]
+WantedBy=timers.target

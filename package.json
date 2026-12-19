@@ -19,6 +19,10 @@
 		"seed:cms": "node --env-file-if-exists=.env apps/cms/seed/seed.mjs",
 		"seed:covers": "python3 apps/cms/seed/generate_covers.py",
 		"cms:snapshot": "node --env-file-if-exists=.env scripts/cms-snapshot.mjs",
+		"media:sync": "node --env-file-if-exists=.env packages/media-sync/dist/cli.js sync",
+		"media:reconcile": "node --env-file-if-exists=.env packages/media-sync/dist/cli.js reconcile",
+		"backup": "node --env-file-if-exists=.env scripts/backup.mjs",
+		"rebuild:auto": "bash scripts/auto-rebuild.sh",
 		"deploy:web": "bash scripts/rebuild.sh"
 	},
 	"devDependencies": {

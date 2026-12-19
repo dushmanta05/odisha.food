@@ -1,0 +1,14 @@
+[Unit]
+Description=Odisha Food rebuild when published CMS content changes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Replace User, Group, WorkingDirectory and paths to match the deploy user/repo location.
+User=odisha
+Group=odisha
+WorkingDirectory=/opt/odisha.food
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/bash /opt/odisha.food/scripts/auto-rebuild.sh
+TimeoutStartSec=30min
