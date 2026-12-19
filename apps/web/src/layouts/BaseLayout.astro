@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../components/AdSlot.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { DEFAULT_DESCRIPTION, organizationSchema, serializeJsonLd, truncate } from '../lib/seo';
@@ -33,6 +34,12 @@ const metaDescription = truncate(description);
 const imageUrl = absoluteUrl(image ?? '/og-default.png', site);
 const schemas = [organizationSchema(site), ...jsonLd];
 const mainAttrs = indexable ? { 'data-pagefind-body': '' } : { 'data-pagefind-ignore': 'all' };
+
+const publicEnv = import.meta.env as Record<string, string | undefined>;
+const analyticsToken = (publicEnv.PUBLIC_CF_BEACON_TOKEN ?? '').trim();
+const googleVerification = (publicEnv.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim();
+const bingVerification = (publicEnv.PUBLIC_BING_SITE_VERIFICATION ?? '').trim();
+const adsEnabled = publicEnv.PUBLIC_ADS_ENABLED === '1';
 ---
 
 <!doctype html>
@@ -45,6 +52,8 @@ const mainAttrs = indexable ? { 'data-pagefind-body': '' } : { 'data-pagefind-ig
 		<link rel="canonical" href={canonical} />
 		<meta name="theme-color" content="#f7f1e3" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+		{bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 		{noindex && <meta name="robots" content="noindex, follow" />}
 
 		<meta property="og:site_name" content="Odisha Food" />
@@ -64,6 +73,14 @@ const mainAttrs = indexable ? { 'data-pagefind-body': '' } : { 'data-pagefind-ig
 		{schemas.map((schema) => (
 			<script type="application/ld+json" set:html={serializeJsonLd(schema)} is:inline />
 		))}
+		{analyticsToken && (
+			<script
+				is:inline
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+			/>
+		)}
 	</head>
 	<body class="flex min-h-screen flex-col bg-paper text-ink">
 		<a
@@ -75,6 +92,11 @@ const mainAttrs = indexable ? { 'data-pagefind-body': '' } : { 'data-pagefind-ig
 		<Header />
 		<main id="main" class="flex-1" {...mainAttrs}>
 			<slot />
+			{adsEnabled && (
+				<div class="mx-auto max-w-6xl px-5 pt-6 sm:px-8">
+					<AdSlot />
+				</div>
+			)}
 		</main>
 		<Footer />
 	</body>

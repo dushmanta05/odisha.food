@@ -1,0 +1,19 @@
+---
+interface Props {
+	id?: string;
+}
+const { id = 'footer-ad' } = Astro.props;
+---
+
+<div
+	id={id}
+	class="flex min-h-[100px] items-center justify-center rounded-2xl border border-dashed border-line bg-paper-soft/70 sm:min-h-[120px]"
+	data-ad-slot="reserved"
+	role="complementary"
+	aria-label="Advertisement"
+>
+	<span class="text-[11px] font-medium tracking-[0.2em] text-ink-faint uppercase">
+		Advertisement
+	</span>
+	<slot />
+</div>
