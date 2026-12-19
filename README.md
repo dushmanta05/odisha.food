@@ -42,6 +42,20 @@ pnpm test
 pnpm build
 ```
 
+The web build fetches published content from PocketBase (`CMS_URL`), generates a Pagefind search index, and runs `scripts/verify-dist.mjs` to verify pages, metadata, JSON-LD, internal links, sitemap and search output. If PocketBase is unreachable, local/CI builds fall back to the committed snapshot (`apps/web/src/data/cms-snapshot.json`) with a warning; `scripts/rebuild.sh` sets `CMS_REQUIRE_LIVE=1` so production builds fail instead of deploying stale content.
+
+Preview the built site locally (with PocketBase running for media):
+
+```sh
+pnpm --filter web preview
+```
+
+After changing published content, optionally refresh the development snapshot:
+
+```sh
+pnpm cms:snapshot   # fetches the public API; only published entries are included
+```
+
 ## Deploy (VPS)
 
 - CMS: `apps/cms/README.md` (rootless Podman + Quadlet)
