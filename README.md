@@ -23,6 +23,16 @@ pnpm dev
 - PocketBase admin: <http://127.0.0.1:5050/_/> (create the first superuser on first run; see `apps/cms/README.md`)
 - Stop CMS: `pnpm cms:down`
 
+Seed starter content (30 districts, 15 draft foods with illustrative covers, ingredients, festivals):
+
+```sh
+podman exec -it odisha-food-cms-dev /usr/local/bin/pocketbase superuser upsert admin@example.com 'change-me' --dir=/pb/pb_data
+# put the same PB_ADMIN_EMAIL / PB_ADMIN_PASSWORD in .env
+pnpm seed:cms
+```
+
+Seeded foods are drafts; review, add sources, replace illustrative covers with real photos, and publish in the dashboard. See `apps/cms/seed/README.md`.
+
 ## Checks
 
 ```sh

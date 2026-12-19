@@ -79,10 +79,10 @@ SQLite handles this content scale easily (even thousands of foods and tens of th
 
 ### Collections
 
-- `districts` — slug, name, region (coastal/northern/southern/KBK), intro, hero image, coordinates. Seed all 30 districts.
+- `districts` — slug, name, region (`coastal`/`northern`/`southern`/`kbk`/`western`), intro, hero image, coordinates (lat/lng), map accent. All 30 seeded.
 - `foods` — slug, name (English), name_odia, category (sweet/snack/main/rice/dal/drink/pickle/festive/tribal), short_description, description, significance, preparation steps (ordered steps with text and optional image), relations to ingredients, districts, festivals, gallery (files), sources, `status` (draft/published), `featured`, optional `credit`.
 - `aliases` — food relation, local name, Odia script, district/region, note. Powers regional name chips and search synonyms.
-- `ingredients` — slug, local name, English name, Odia name, type (grain/vegetable/fruit/spice/dairy/other), season, districts, related foods, note.
+- `ingredients` — slug, local name, English name, Odia name, type (grain/vegetable/fruit/spice/dairy/seafood/other), season, districts, related foods, note.
 - `festivals` — slug, name, timing, foods, districts, description.
 - `admin_users` — PocketBase auth collection with `role` (`admin`, `editor`); no public signup.
 
