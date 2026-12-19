@@ -1,3 +1,6 @@
+x-podman:
+  in_pod: false
+
 services:
   pocketbase:
     build:
@@ -5,6 +8,7 @@ services:
       dockerfile: Containerfile
     image: localhost/odisha-food-cms:dev
     container_name: odisha-food-cms-dev
+    userns_mode: 'keep-id'
     ports:
       - '127.0.0.1:${PB_PORT:-5050}:8090'
     volumes:

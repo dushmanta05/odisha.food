@@ -8,6 +8,7 @@ ContainerName=odisha-food-cms
 Image=localhost/odisha-food-cms:latest
 PublishPort=127.0.0.1:5050:8090
 Volume=odisha-food-cms-data:/pb/pb_data
+UserNS=keep-id
 AutoUpdate=no
 
 [Service]
