@@ -1,0 +1,242 @@
+[
+	{
+		"name": "Angul",
+		"slug": "angul",
+		"region": "northern",
+		"lat": 20.84,
+		"lng": 85.1,
+		"accent": "#8a6a2f"
+	},
+	{
+		"name": "Balangir",
+		"slug": "balangir",
+		"region": "kbk",
+		"lat": 20.7,
+		"lng": 83.49,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Balasore",
+		"slug": "balasore",
+		"region": "coastal",
+		"lat": 21.49,
+		"lng": 86.93,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Bargarh",
+		"slug": "bargarh",
+		"region": "western",
+		"lat": 21.33,
+		"lng": 83.62,
+		"accent": "#9a4a3a"
+	},
+	{
+		"name": "Bhadrak",
+		"slug": "bhadrak",
+		"region": "coastal",
+		"lat": 21.05,
+		"lng": 86.52,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Boudh",
+		"slug": "boudh",
+		"region": "southern",
+		"lat": 20.84,
+		"lng": 84.32,
+		"accent": "#4f6d4a"
+	},
+	{
+		"name": "Cuttack",
+		"slug": "cuttack",
+		"region": "coastal",
+		"lat": 20.46,
+		"lng": 85.88,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Deogarh",
+		"slug": "deogarh",
+		"region": "western",
+		"lat": 21.54,
+		"lng": 84.73,
+		"accent": "#9a4a3a"
+	},
+	{
+		"name": "Dhenkanal",
+		"slug": "dhenkanal",
+		"region": "northern",
+		"lat": 20.67,
+		"lng": 85.6,
+		"accent": "#8a6a2f"
+	},
+	{
+		"name": "Gajapati",
+		"slug": "gajapati",
+		"region": "southern",
+		"lat": 18.78,
+		"lng": 84.09,
+		"accent": "#4f6d4a"
+	},
+	{
+		"name": "Ganjam",
+		"slug": "ganjam",
+		"region": "coastal",
+		"lat": 19.31,
+		"lng": 84.79,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Jagatsinghpur",
+		"slug": "jagatsinghpur",
+		"region": "coastal",
+		"lat": 20.25,
+		"lng": 86.17,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Jajpur",
+		"slug": "jajpur",
+		"region": "coastal",
+		"lat": 20.85,
+		"lng": 86.33,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Jharsuguda",
+		"slug": "jharsuguda",
+		"region": "western",
+		"lat": 21.85,
+		"lng": 84.0,
+		"accent": "#9a4a3a"
+	},
+	{
+		"name": "Kalahandi",
+		"slug": "kalahandi",
+		"region": "kbk",
+		"lat": 19.91,
+		"lng": 83.17,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Kandhamal",
+		"slug": "kandhamal",
+		"region": "southern",
+		"lat": 20.47,
+		"lng": 84.23,
+		"accent": "#4f6d4a"
+	},
+	{
+		"name": "Kendrapara",
+		"slug": "kendrapara",
+		"region": "coastal",
+		"lat": 20.5,
+		"lng": 86.42,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Kendujhar",
+		"slug": "kendujhar",
+		"region": "northern",
+		"lat": 21.63,
+		"lng": 85.58,
+		"accent": "#8a6a2f"
+	},
+	{
+		"name": "Khordha",
+		"slug": "khordha",
+		"region": "coastal",
+		"lat": 20.18,
+		"lng": 85.62,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Koraput",
+		"slug": "koraput",
+		"region": "kbk",
+		"lat": 18.81,
+		"lng": 82.71,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Malkangiri",
+		"slug": "malkangiri",
+		"region": "kbk",
+		"lat": 18.35,
+		"lng": 81.88,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Mayurbhanj",
+		"slug": "mayurbhanj",
+		"region": "northern",
+		"lat": 21.93,
+		"lng": 86.73,
+		"accent": "#8a6a2f"
+	},
+	{
+		"name": "Nabarangpur",
+		"slug": "nabarangpur",
+		"region": "kbk",
+		"lat": 19.23,
+		"lng": 82.55,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Nayagarh",
+		"slug": "nayagarh",
+		"region": "southern",
+		"lat": 20.13,
+		"lng": 85.1,
+		"accent": "#4f6d4a"
+	},
+	{
+		"name": "Nuapada",
+		"slug": "nuapada",
+		"region": "kbk",
+		"lat": 20.6,
+		"lng": 82.53,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Puri",
+		"slug": "puri",
+		"region": "coastal",
+		"lat": 19.81,
+		"lng": 85.83,
+		"accent": "#b85c38"
+	},
+	{
+		"name": "Rayagada",
+		"slug": "rayagada",
+		"region": "kbk",
+		"lat": 19.17,
+		"lng": 83.42,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Sambalpur",
+		"slug": "sambalpur",
+		"region": "western",
+		"lat": 21.47,
+		"lng": 83.97,
+		"accent": "#9a4a3a"
+	},
+	{
+		"name": "Subarnapur",
+		"slug": "subarnapur",
+		"region": "kbk",
+		"lat": 20.83,
+		"lng": 83.92,
+		"accent": "#3f5a78"
+	},
+	{
+		"name": "Sundargarh",
+		"slug": "sundargarh",
+		"region": "northern",
+		"lat": 22.12,
+		"lng": 84.04,
+		"accent": "#8a6a2f"
+	}
+]

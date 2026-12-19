@@ -1,0 +1,34 @@
+[
+	{
+		"slug": "rath-yatra",
+		"name": "Rath Yatra",
+		"timing": "Ashadha (June–July)",
+		"description": "<p>Rath Yatra is the annual chariot festival of Lord Jagannath at Puri, when the deities are taken in huge wooden chariots to the Gundicha temple and back. The festival draws pilgrims and visitors from across the world.</p>",
+		"districts": ["puri"],
+		"foods": ["khaja", "rasagola", "kanika"]
+	},
+	{
+		"slug": "raja-parba",
+		"name": "Raja Parba",
+		"timing": "Three days in mid-June (Mithuna month)",
+		"description": "<p>Raja Parba celebrates the earth as a mother and marks the beginning of the monsoon. Over three days — Pahili Raja, Raja and Basi Raja — households prepare festive foods and young people swing on decorated swings.</p>",
+		"districts": ["cuttack", "khordha", "puri", "mayurbhanj", "kendujhar"],
+		"foods": ["poda-pitha"]
+	},
+	{
+		"slug": "kumar-purnima",
+		"name": "Kumar Purnima",
+		"timing": "Ashwin Purnima (October)",
+		"description": "<p>Kumar Purnima is observed in Odisha on the full moon of Ashwin. Girls worship the moon and families prepare festive sweets such as manda pitha.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"foods": ["manda-pitha"]
+	},
+	{
+		"slug": "nuakhai",
+		"name": "Nuakhai",
+		"timing": "Bhadrapada (August–September)",
+		"description": "<p>Nuakhai is the harvest festival of western Odisha, when new rice is offered to the presiding deity before being eaten. Families gather in traditional clothes and share the new crop.</p>",
+		"districts": ["bargarh", "sambalpur", "balangir", "subarnapur", "nuapada", "kalahandi"],
+		"foods": []
+	}
+]

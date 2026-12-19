@@ -1,0 +1,402 @@
+[
+	{
+		"slug": "chhena-poda",
+		"name": "Chhena Poda",
+		"name_odia": "ଛେନା ପୋଡ଼",
+		"category": "sweet",
+		"short_description": "Odisha's caramelised cottage-cheese cake, slow-baked until its edges turn deep amber.",
+		"description": "<p>Chhena poda is a baked dessert made from fresh chhena (cottage cheese) mixed with sugar, cashews and cardamom. It is packed into a mould and slow-cooked over embers or in an oven until the top caramelises to a dark brown crust while the centre stays soft and moist.</p>",
+		"significance": "<p>Associated with Dasapalla in Nayagarh district, chhena poda is often described as Odisha's own cheesecake. It is a regular on sweet stalls across the state and is commonly bought as a gift during family visits and festivals.</p>",
+		"districts": ["nayagarh"],
+		"festivals": [],
+		"ingredients": ["chhena"],
+		"featured": true,
+		"cover": "chhena-poda.png",
+		"aliases": [
+			{
+				"name": "Chena Poda",
+				"name_odia": "ଛେନା ପୋଡ଼",
+				"districts": [],
+				"region": "",
+				"note": "Common English spelling"
+			}
+		],
+		"steps": [
+			"Mash fresh chhena until smooth and mix it with sugar, cardamom powder and chopped cashews.",
+			"Grease a baking tin or wrap a mould with banana leaf and press the mixture in firmly.",
+			"Bake or cook over gentle embers for about an hour, until the top turns dark amber and a skewer comes out clean.",
+			"Cool completely before slicing so the caramelised crust holds its shape."
+		]
+	},
+	{
+		"slug": "rasabali",
+		"name": "Rasabali",
+		"name_odia": "ରସାବଳୀ",
+		"category": "sweet",
+		"short_description": "Fried chhena patties soaked in thickened, cardamom-scented milk.",
+		"description": "<p>Rasabali is a sweet of flattened chhena patties, deep-fried until golden and then soaked in rabidi — milk reduced slowly with sugar and flavoured with cardamom. The sweets are served drenched in the thick, creamy syrup.</p>",
+		"significance": "<p>Rasabali is closely tied to the Baladevjew temple in Kendrapara district, where it is offered as bhog. It is one of the signature chhena sweets of coastal Odisha.</p>",
+		"districts": ["kendrapara"],
+		"festivals": [],
+		"ingredients": ["chhena"],
+		"featured": true,
+		"cover": "rasabali.png",
+		"aliases": [],
+		"steps": [
+			"Knead fresh chhena smooth and shape it into small, flat round patties.",
+			"Deep-fry the patties on low heat until they turn light golden.",
+			"Simmer milk with sugar and cardamom until it reduces to a thick rabidi.",
+			"Soak the fried patties in the warm milk for a few hours and serve chilled or at room temperature."
+		]
+	},
+	{
+		"slug": "khaja",
+		"name": "Khaja",
+		"name_odia": "ଖଜା",
+		"category": "sweet",
+		"short_description": "Crisp, flaky layered pastry soaked in light sugar syrup.",
+		"description": "<p>Khaja is made from a simple flour dough rolled thin, folded into layers with ghee and fried until brittle and golden. The fried layers are then dipped in a light sugar syrup, giving a crisp bite that gives way to a syrupy centre.</p>",
+		"significance": "<p>Khaja is best known as a temple sweet of Puri, where it is sold around the Jagannath temple and served as prasad. It travels well, so boxes of khaja are a common gift for visitors returning from Puri.</p>",
+		"districts": ["puri"],
+		"festivals": ["rath-yatra"],
+		"ingredients": [],
+		"featured": false,
+		"cover": "khaja.png",
+		"aliases": [],
+		"steps": [
+			"Mix flour, a little ghee and water into a firm dough and rest it.",
+			"Roll the dough thin, spread ghee and fold it into layers; repeat once.",
+			"Cut into pieces and deep-fry on medium heat until crisp and pale golden.",
+			"Dip the fried khaja briefly in warm sugar syrup, drain, and cool until the syrup sets."
+		]
+	},
+	{
+		"slug": "rasagola",
+		"name": "Rasagola",
+		"name_odia": "ରସଗୋଲା",
+		"category": "sweet",
+		"short_description": "Soft chhena balls simmered in clear sugar syrup, a temple prasad with a GI tag.",
+		"description": "<p>Odisha rasagola is made by kneading fresh chhena into smooth balls and cooking them in lightly simmering sugar syrup until they turn spongy and absorb the sweetness. The Odia rasagola is known for its soft, pale look and light syrup.</p>",
+		"significance": "<p>Rasagola is offered at the Jagannath temple in Puri and is linked with the Rath Yatra season. Odisha Rasagola received a Geographical Indication tag in 2019, and the state celebrates Rasagola Dibasa on the day of Niladri Bije.</p>",
+		"districts": ["puri"],
+		"festivals": ["rath-yatra"],
+		"ingredients": ["chhena"],
+		"featured": true,
+		"cover": "rasagola.png",
+		"aliases": [
+			{
+				"name": "Rasgulla",
+				"name_odia": "ରସଗୋଲା",
+				"districts": [],
+				"region": "",
+				"note": "Common spelling outside Odisha; the traditional Odia spelling is Rasagola"
+			}
+		],
+		"steps": [
+			"Knead fresh chhena until smooth and slightly sticky.",
+			"Roll into small, crack-free balls between damp palms.",
+			"Cook the balls in simmering sugar syrup on low heat until they double in size and turn spongy.",
+			"Let the rasagola cool in the syrup so it stays soft and juicy."
+		]
+	},
+	{
+		"slug": "chhena-jhili",
+		"name": "Chhena Jhili",
+		"name_odia": "ଛେନା ଝିଲି",
+		"category": "sweet",
+		"short_description": "Small, syrup-soaked chhena sweets from Nimapada with a delicate golden crust.",
+		"description": "<p>Chhena jhili is a sweet from Nimapada in Puri district. Fresh chhena is mixed with a little semolina, shaped into small balls, fried until golden and then soaked in sugar syrup until the syrup reaches the centre.</p>",
+		"significance": "<p>Nimapada is known for its sweet shops selling chhena jhili, and the sweet is a familiar stop for travellers passing through Puri district.</p>",
+		"districts": ["puri"],
+		"festivals": [],
+		"ingredients": ["chhena"],
+		"featured": false,
+		"cover": "chhena-jhili.png",
+		"aliases": [
+			{
+				"name": "Chena Jhili",
+				"name_odia": "ଛେନା ଝିଲି",
+				"districts": [],
+				"region": "",
+				"note": "Common English spelling"
+			},
+			{
+				"name": "Chhena Jhilli",
+				"name_odia": "ଛେନା ଝିଲି",
+				"districts": [],
+				"region": "",
+				"note": "Alternate transliteration"
+			}
+		],
+		"steps": [
+			"Mash chhena and mix in a small amount of semolina and sugar to form a smooth dough.",
+			"Shape into small balls, smoothing any cracks.",
+			"Deep-fry on low heat until golden and cooked through.",
+			"Soak in warm sugar syrup for several hours before serving."
+		]
+	},
+	{
+		"slug": "chhena-gaja",
+		"name": "Chhena Gaja",
+		"name_odia": "ଛେନା ଗଜା",
+		"category": "sweet",
+		"short_description": "Flattened chhena sweets fried golden and soaked in fragrant sugar syrup.",
+		"description": "<p>Chhena gaja is made from chhena kneaded with a little flour or semolina, flattened into thick squares or rounds, fried and then soaked in sugar syrup. The result is a soft, syrup-filled centre with a lightly crisp edge.</p>",
+		"significance": "<p>Along with rasagola and chhena poda, chhena gaja belongs to Odisha's family of chhena-based sweets that grew around its temple towns and coastal markets.</p>",
+		"districts": ["cuttack", "puri"],
+		"festivals": [],
+		"ingredients": ["chhena"],
+		"featured": false,
+		"cover": "chhena-gaja.png",
+		"aliases": [
+			{
+				"name": "Chena Gaja",
+				"name_odia": "ଛେନା ଗଜା",
+				"districts": [],
+				"region": "",
+				"note": "Common English spelling"
+			}
+		],
+		"steps": [
+			"Knead chhena with a spoonful of semolina and a little sugar until smooth.",
+			"Flatten small portions into thick squares or rounds.",
+			"Fry on low to medium heat until golden on both sides.",
+			"Soak in warm sugar syrup for a few hours, then drain and serve."
+		]
+	},
+	{
+		"slug": "dahi-bara-aloo-dum",
+		"name": "Dahi Bara Aloo Dum",
+		"name_odia": "ଦହି ବରା ଆଳୁ ଡୁମ୍",
+		"category": "snack",
+		"short_description": "Soft urad dal fritters in spiced yogurt with a tangy potato curry on the side.",
+		"description": "<p>Dahi bara aloo dum pairs lentil fritters soaked in spiced yogurt with a small serving of sour, spicy aloo dum. The cool yogurt and the hot potato curry are eaten together, usually as an evening snack or breakfast.</p>",
+		"significance": "<p>The combination is a beloved street food of Cuttack, where vendors serve dahi bara with aloo dum in leaf bowls, especially around the city's markets and old town.</p>",
+		"districts": ["cuttack"],
+		"festivals": [],
+		"ingredients": [],
+		"featured": false,
+		"cover": "dahi-bara-aloo-dum.png",
+		"aliases": [
+			{
+				"name": "Dahibara",
+				"name_odia": "ଦହି ବରା",
+				"districts": [],
+				"region": "",
+				"note": "Short form"
+			},
+			{
+				"name": "Dahi Bada",
+				"name_odia": "ଦହି ବଡ଼ା",
+				"districts": [],
+				"region": "",
+				"note": "Variant spelling"
+			}
+		],
+		"steps": [
+			"Soak urad dal for a few hours, grind to a thick batter and season with salt.",
+			"Fry spoonfuls of batter until golden and drain; soak briefly in water to keep them soft.",
+			"Whisk yogurt with roasted cumin, chili and salt, then add the softened fritters.",
+			"Boil and mash potatoes and cook them with oil, mustard, chili and tangy spices into a thick aloo dum.",
+			"Serve the dahi bara topped with aloo dum, sev, onion and coriander if liked."
+		]
+	},
+	{
+		"slug": "dalma",
+		"name": "Dalma",
+		"name_odia": "ଡାଲମା",
+		"category": "dal",
+		"short_description": "Odia lentil stew simmered with seasonal vegetables and a mustard tempering.",
+		"description": "<p>Dalma is a simple, comforting dish of lentils cooked with vegetables such as pumpkin, raw banana, papaya and beans. It is lightly spiced and typically finished with a tempering of mustard seeds, dried chili and sometimes grated coconut or ginger.</p>",
+		"significance": "<p>Dalma is a staple of Odia home meals and is also served as part of temple bhog during festivals. It is commonly eaten with rice and a little ghee.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"festivals": [],
+		"ingredients": ["kakharu"],
+		"featured": true,
+		"cover": "dalma.png",
+		"aliases": [],
+		"steps": [
+			"Wash and pressure-cook the dal with turmeric and salt until soft.",
+			"Add chopped seasonal vegetables and cook until tender but not mushy.",
+			"Temper mustard seeds, dried chili and cumin in oil and pour over the dal.",
+			"Simmer briefly, adjust salt and serve hot with rice."
+		]
+	},
+	{
+		"slug": "pakhala-bhata",
+		"name": "Pakhala Bhata",
+		"name_odia": "ପଖାଳ ଭାତ",
+		"category": "rice",
+		"short_description": "Cooked rice soaked and fermented in water, served with simple fried and mashed sides.",
+		"description": "<p>Pakhala bhata is rice left to soak in water, often with a little previous day's starchy water (torani), so it becomes mildly fermented and cooling. It is eaten with accompaniments such as fried potato, brinjal, greens, and sometimes ambula or curd.</p>",
+		"significance": "<p>Pakhala is a traditional summer meal across Odisha, valued for cooling the body in the heat. In recent years it has been promoted as a signature Odia dish on Pakhala Dibasa, observed on 20 March.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"festivals": [],
+		"ingredients": [],
+		"featured": true,
+		"cover": "pakhala-bhata.png",
+		"aliases": [
+			{
+				"name": "Pakhala",
+				"name_odia": "ପଖାଳ",
+				"districts": [],
+				"region": "",
+				"note": "Short form"
+			},
+			{
+				"name": "Pakhal",
+				"name_odia": "ପଖାଳ",
+				"districts": [],
+				"region": "",
+				"note": "Variant spelling"
+			},
+			{
+				"name": "Water Rice",
+				"name_odia": "ପଖାଳ ଭାତ",
+				"districts": [],
+				"region": "",
+				"note": "English descriptive name"
+			}
+		],
+		"steps": [
+			"Cook rice and let it cool completely.",
+			"Cover the rice with water and a little torani from a previous batch and leave it to ferment gently for a few hours or overnight.",
+			"Serve with salt, fried vegetables, greens or a tempering of mustard and chili."
+		]
+	},
+	{
+		"slug": "kanika",
+		"name": "Kanika",
+		"name_odia": "କାନିକା",
+		"category": "rice",
+		"short_description": "Sweet golden rice cooked with ghee, sugar, cashews and raisins.",
+		"description": "<p>Kanika is a sweet pulao-style rice dish made with fragrant rice, ghee, sugar or jaggery, cashews, raisins and cardamom. Each grain is coated in ghee and the rice is cooked until fluffy and lightly sweet.</p>",
+		"significance": "<p>Kanika is prepared as a festive offering and is part of temple bhog at Puri, where it is served with other offerings during rituals.</p>",
+		"districts": ["puri", "khordha", "cuttack"],
+		"festivals": ["rath-yatra"],
+		"ingredients": [],
+		"featured": false,
+		"cover": "kanika.png",
+		"aliases": [],
+		"steps": [
+			"Wash and drain fragrant rice; fry cashews and raisins in ghee and set aside.",
+			"Roast the rice in ghee until it smells nutty.",
+			"Add water, sugar or jaggery and cardamom, then cover and cook until the rice is fluffy.",
+			"Fold in the fried nuts and serve warm."
+		]
+	},
+	{
+		"slug": "santula",
+		"name": "Santula",
+		"name_odia": "ସନ୍ତୁଳା",
+		"category": "main",
+		"short_description": "A light Odia preparation of mixed vegetables, gently cooked and lightly tempered.",
+		"description": "<p>Santula is a mild vegetable dish in which vegetables such as pumpkin, papaya, brinjal, tomato and beans are boiled or steamed, then lightly tempered with mustard seeds, garlic or chili. It is low on spice and lets the vegetables speak for themselves.</p>",
+		"significance": "<p>Santula is a regular in Odia households and temple kitchens, often served with rice as a simple, easily digestible meal.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"festivals": [],
+		"ingredients": [],
+		"featured": false,
+		"cover": "santula.png",
+		"aliases": [],
+		"steps": [
+			"Cut the vegetables into even pieces and boil or steam them with a little salt until just tender.",
+			"Heat a little oil and add mustard seeds, garlic and dried chili.",
+			"Add the cooked vegetables and toss gently for a few minutes.",
+			"Finish with a little grated coconut or coriander if desired and serve with rice."
+		]
+	},
+	{
+		"slug": "besara",
+		"name": "Besara",
+		"name_odia": "ବେସର",
+		"category": "main",
+		"short_description": "A tangy mustard-based Odia curry cooked with vegetables or greens.",
+		"description": "<p>Besara is named for its base of ground mustard seeds. Vegetables, greens or even fish are simmered in a mustard paste with turmeric, chili and a little tamarind or tomato for tang, giving a sharp, aromatic gravy.</p>",
+		"significance": "<p>Mustard is central to Odia cooking, and besara shows up in everyday meals and festival kitchens alike, most often with seasonal vegetables or leafy greens.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"festivals": [],
+		"ingredients": ["sorisha"],
+		"featured": false,
+		"cover": "besara.png",
+		"aliases": [],
+		"steps": [
+			"Soak mustard seeds in water and grind with a little chili and garlic into a smooth paste.",
+			"Cut the vegetables and cook them lightly in oil with turmeric and salt.",
+			"Mix the mustard paste with water and add it to the pan; simmer gently without letting it boil hard.",
+			"Adjust sourness with tamarind or tomato and serve hot with rice."
+		]
+	},
+	{
+		"slug": "chungdi-malai",
+		"name": "Chungdi Malai",
+		"name_odia": "ଚିଙ୍ଗୁଡ଼ି ମାଲାଇ",
+		"category": "main",
+		"short_description": "Prawns simmered in a rich coconut milk gravy with mild spices.",
+		"description": "<p>Chungdi malai is a coastal Odia curry of prawns gently cooked in thick coconut milk with onion, ginger, garlic and mild spices. The gravy is creamy and faintly sweet, with the prawns adding their own savoury depth.</p>",
+		"significance": "<p>Seafood and coconut are central to the coastal kitchens of Odisha, and chungdi malai is one of the better-known dishes of that tradition.</p>",
+		"districts": ["puri", "kendrapara"],
+		"festivals": [],
+		"ingredients": ["chingudi", "nadia"],
+		"featured": false,
+		"cover": "chungdi-malai.png",
+		"aliases": [
+			{
+				"name": "Chingudi Malai",
+				"name_odia": "ଚିଙ୍ଗୁଡ଼ି ମାଲାଇ",
+				"districts": [],
+				"region": "",
+				"note": "Alternate transliteration"
+			}
+		],
+		"steps": [
+			"Clean and devein the prawns; rub them with turmeric and salt.",
+			"Sauté onion, ginger and garlic in oil until soft, then add the prawns and cook briefly.",
+			"Pour in thick coconut milk, add green chili and a pinch of garam masala, and simmer on low heat.",
+			"Cook until the prawns are done and the gravy thickens slightly; finish with coriander."
+		]
+	},
+	{
+		"slug": "poda-pitha",
+		"name": "Poda Pitha",
+		"name_odia": "ପୋଡ଼ ପିଠା",
+		"category": "festive",
+		"short_description": "A slow-cooked rice-and-lentil cake with jaggery and coconut, linked to Raja festival.",
+		"description": "<p>Poda pitha is a thick, wholesome cake made from a batter of soaked rice and urad dal, sweetened with jaggery or sugar and studded with coconut and cashews. Traditionally it is wrapped in banana leaf or sal leaf and slow-cooked over embers or in an oven until the outside is dark and caramelised.</p>",
+		"significance": "<p>Poda pitha is strongly associated with Raja Parba, the Odia festival that celebrates the earth and the arrival of the monsoon. It is also a familiar sweet in the northern districts of Mayurbhanj and Kendujhar.</p>",
+		"districts": ["mayurbhanj", "kendujhar"],
+		"festivals": ["raja-parba"],
+		"ingredients": [],
+		"featured": false,
+		"cover": "poda-pitha.png",
+		"aliases": [],
+		"steps": [
+			"Soak rice and urad dal for several hours, then grind into a thick batter.",
+			"Mix in jaggery, grated coconut, cashews and a pinch of cardamom.",
+			"Line a pan or leaf wrap with banana leaf and pour in the batter.",
+			"Cook over low embers or bake until the top is dark brown and a skewer comes out clean.",
+			"Cool, slice into thick pieces and store in a cool place."
+		]
+	},
+	{
+		"slug": "manda-pitha",
+		"name": "Manda Pitha",
+		"name_odia": "ମଣ୍ଡା ପିଠା",
+		"category": "festive",
+		"short_description": "Steamed rice-flour dumplings filled with sweet coconut and jaggery.",
+		"description": "<p>Manda pitha is made from a soft dough of rice flour, shaped into small dumplings around a filling of grated coconut and jaggery, and then steamed until glossy and tender.</p>",
+		"significance": "<p>Manda pitha is a festive sweet prepared in Odia homes, especially around Kumar Purnima and other monsoon festivals, and is often offered to household deities before being shared.</p>",
+		"districts": ["cuttack", "khordha", "puri"],
+		"festivals": ["kumar-purnima"],
+		"ingredients": ["nadia"],
+		"featured": false,
+		"cover": "manda-pitha.png",
+		"aliases": [],
+		"steps": [
+			"Cook rice flour with water and a pinch of salt into a soft dough.",
+			"Cook grated coconut with jaggery until the mixture thickens, and use it as the filling.",
+			"Shape the dough into cups, add a spoonful of filling and seal.",
+			"Steam the dumplings for ten to fifteen minutes until they turn glossy and cooked through."
+		]
+	}
+]

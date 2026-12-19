@@ -1,0 +1,92 @@
+[
+	{
+		"slug": "ambula",
+		"name": "Ambula",
+		"name_odia": "ଆମ୍ବୁଳା",
+		"name_english": "Dried raw mango",
+		"type": "fruit",
+		"season": "Prepared in summer from raw mangoes",
+		"districts": ["cuttack", "khordha", "puri", "sambalpur"],
+		"note": "<p>Ambula is made by sun-drying sliced raw mango with salt. It keeps for months and adds a sharp, sour note to curries, chutneys and dal.</p>"
+	},
+	{
+		"slug": "mandia",
+		"name": "Mandia",
+		"name_odia": "ମାଣ୍ଡିଆ",
+		"name_english": "Finger millet",
+		"type": "grain",
+		"season": "Kharif crop, harvested in autumn",
+		"districts": ["koraput", "malkangiri", "nabarangpur", "rayagada", "kalahandi", "kandhamal"],
+		"note": "<p>Mandia is a hardy millet grown widely in the hills of southern and western Odisha. It is eaten as porridge, gruel and mixed with rice flour for pitha.</p>"
+	},
+	{
+		"slug": "chhena",
+		"name": "Chhena",
+		"name_odia": "ଛେନା",
+		"name_english": "Fresh cottage cheese",
+		"type": "dairy",
+		"season": "Available year-round",
+		"districts": ["puri", "cuttack", "khordha", "nayagarh"],
+		"note": "<p>Chhena is fresh curdled milk cheese, drained and kneaded smooth. Odisha's coastal sweet makers turn it into rasagola, rasabali and chhena poda.</p>"
+	},
+	{
+		"slug": "kalara",
+		"name": "Kalara",
+		"name_odia": "କଳାରା",
+		"name_english": "Bitter gourd",
+		"type": "vegetable",
+		"season": "Warm months, June to September",
+		"districts": [],
+		"note": "<p>Kalara is an everyday summer vegetable in Odia kitchens, cooked with mustard paste, lentils or a light tempering.</p>"
+	},
+	{
+		"slug": "kantola",
+		"name": "Kantola",
+		"name_odia": "କଣ୍ଟୋଳା",
+		"name_english": "Spine gourd",
+		"type": "vegetable",
+		"season": "Monsoon, July to September",
+		"districts": [],
+		"note": "<p>Kantola is a monsoon vegetable with a bumpy green skin and a mildly bitter, nutty taste. It is often cooked with potatoes or lentils.</p>"
+	},
+	{
+		"slug": "kakharu",
+		"name": "Kakharu",
+		"name_odia": "କାଖାରୁ",
+		"name_english": "Pumpkin",
+		"type": "vegetable",
+		"season": "Year-round",
+		"districts": [],
+		"note": "<p>Kakharu is a staple of Odia vegetable curries and dalma, valued for its natural sweetness and long shelf life.</p>"
+	},
+	{
+		"slug": "sorisha",
+		"name": "Sorisha",
+		"name_odia": "ଶୋରିଷ",
+		"name_english": "Mustard seed",
+		"type": "spice",
+		"season": "Rabi crop, harvested in winter",
+		"districts": [],
+		"note": "<p>Mustard seeds are ground into pastes for besara and used whole in tempering. Their pungent heat is one of the defining notes of Odia cooking.</p>"
+	},
+	{
+		"slug": "nadia",
+		"name": "Nadia",
+		"name_odia": "ନଡ଼ିଆ",
+		"name_english": "Coconut",
+		"type": "fruit",
+		"season": "Available year-round",
+		"districts": ["puri", "khordha", "cuttack", "ganjam", "kendrapara"],
+		"note": "<p>Coconut is grated into sweets and chutneys, and its milk forms the base of coastal curries such as chungdi malai.</p>"
+	},
+	{
+		"slug": "chingudi",
+		"name": "Chingudi",
+		"name_odia": "ଚିଙ୍ଗୁଡ଼ି",
+		"name_english": "Prawn",
+		"type": "seafood",
+		"season": "Available through the year along the coast",
+		"districts": ["puri", "kendrapara", "balasore", "bhadrak"],
+		"note": "<p>Freshwater and coastal prawns are a prized protein in Odia coastal cooking, used in curries, fries and coconut gravies.</p>"
+	}
+]
