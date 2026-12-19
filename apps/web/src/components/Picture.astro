@@ -1,0 +1,43 @@
+---
+import { mediaImage } from '../lib/media';
+
+interface Props {
+	src: string | null | undefined;
+	alt: string;
+	class?: string;
+	width?: number;
+	height?: number;
+	loading?: 'lazy' | 'eager';
+	decoding?: 'async' | 'sync' | 'auto';
+	sizes?: string;
+}
+
+const {
+	src,
+	alt,
+	class: className = '',
+	width = 1200,
+	height = 800,
+	loading = 'lazy',
+	decoding = 'async',
+	sizes
+} = Astro.props;
+const image = mediaImage(src);
+---
+
+{image && (
+	<picture class="contents">
+		{image.sources.map((source) => (
+			<source type={source.type} srcset={source.srcset} sizes={sizes} />
+		))}
+		<img
+			src={image.src}
+			alt={alt}
+			width={image.width ?? width}
+			height={image.height ?? height}
+			loading={loading}
+			decoding={decoding}
+			class={className}
+		/>
+	</picture>
+)}

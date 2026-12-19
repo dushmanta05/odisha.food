@@ -2,6 +2,7 @@
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FoodCard from '../../components/FoodCard.astro';
 import MotifWheel from '../../components/MotifWheel.astro';
+import Picture from '../../components/Picture.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getSiteData } from '../../lib/cms';
 import { bySlug, relatedFoods, resolveSlugs } from '../../lib/content';
@@ -117,13 +118,11 @@ const jsonLd = [
 
 				<div>
 					{cover ? (
-						<img
-							src={cover}
+						<Picture
+							src={food.cover}
 							alt={`${food.name}${food.nameOdia ? ` (${food.nameOdia})` : ''}`}
-							width="1200"
-							height="800"
 							loading="eager"
-							decoding="async"
+							sizes="(min-width: 1024px) 560px, 100vw"
 							class="aspect-[3/2] w-full rounded-3xl border border-line object-cover shadow-sm"
 						/>
 					) : (
@@ -170,13 +169,10 @@ const jsonLd = [
 								<div class="min-w-0">
 									<div class="rich-text max-w-none" set:html={step.instructionHtml} />
 									{step.image && (
-										<img
-											src={mediaUrl(step.image) ?? ''}
+										<Picture
+											src={step.image}
 											alt={`${food.name} — step ${step.number}`}
-											width="800"
-											height="600"
-											loading="lazy"
-											decoding="async"
+											sizes="(min-width: 640px) 384px, 100vw"
 											class="mt-4 aspect-[4/3] w-full max-w-sm rounded-2xl border border-line object-cover"
 										/>
 									)}
@@ -192,13 +188,10 @@ const jsonLd = [
 					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">Gallery</h2>
 					<div class="mt-5 grid gap-4 sm:grid-cols-2">
 						{food.gallery.map((image, index) => (
-							<img
-								src={mediaUrl(image) ?? ''}
+							<Picture
+								src={image}
 								alt={`${food.name} — image ${index + 1}`}
-								width="800"
-								height="600"
-								loading="lazy"
-								decoding="async"
+								sizes="(min-width: 640px) 50vw, 100vw"
 								class="aspect-[4/3] w-full rounded-2xl border border-line object-cover"
 							/>
 						))}
