@@ -19,13 +19,14 @@ Root shortcuts: `pnpm dev`, `pnpm build`, `pnpm check`, `pnpm test`.
 - `src/lib/cms.ts` is the only module that fetches content. It reads all collections from PocketBase's public API (`CMS_URL`, paginated), validates them with Zod in `normalize.ts`, resolves relations to slugs, excludes non-published foods, and builds deterministic normalized models.
 - `src/data/cms-snapshot.json` is a committed fallback snapshot generated from the public API (`pnpm cms:snapshot`). Local and CI builds use it with a warning if PocketBase is unreachable. Production builds set `CMS_REQUIRE_LIVE=1` (done by `scripts/rebuild.sh`) and fail instead.
 - `src/lib/env.ts` validates public build-time env vars: `CMS_URL` (default `http://127.0.0.1:5050`), `MEDIA_BASE_URL` (default `/api/files`), `CMS_REQUIRE_LIVE`.
-- Media is stored as relative references (`collectionId/recordId/filename`) and resolved through `src/lib/media.ts` (`MEDIA_BASE_URL`). Dev/preview proxy and production Nginx proxy `/api/files` to PocketBase; Phase 3 switches the base to Cloudflare R2 through a manifest. Templates never hard-code CMS URLs.
+- Media is stored as relative references (`collectionId/recordId/filename`) and resolved through `src/lib/media.ts` (`MEDIA_BASE_URL`). Dev/preview proxy and production Nginx proxy `/api/files` to PocketBase, or set `MEDIA_BASE_URL=https://media.odisha.food` after R2 sync. `MEDIA_MANIFEST` (default `src/data/media-manifest.json`) is merged at build time: when an entry exists, `Picture.astro` renders AVIF/WebP `<source>` srcsets and real width/height; without an entry it falls back to the original URL. Templates never hard-code CMS URLs.
 - Root `.env` is loaded by Astro (`envDir`), Vite and `scripts/cms-snapshot.mjs`.
+- Optional production integrations read from `PUBLIC_*` envs at build time: `PUBLIC_CF_BEACON_TOKEN` (Cloudflare Web Analytics, script injected only when set), `PUBLIC_GOOGLE_SITE_VERIFICATION`, `PUBLIC_BING_SITE_VERIFICATION`, and `PUBLIC_ADS_ENABLED=1` (fixed-height `AdSlot` container after the page content, no layout shift).
 
 ## Structure
 
 - `src/layouts/BaseLayout.astro` — head meta, canonical, OG/Twitter, JSON-LD, skip link, header/footer, Pagefind body marker.
-- `src/components/` — Header, Footer, Breadcrumbs, SectionHeading, FoodCard, EmptyState, MotifWheel, IkatDivider, plus islands `Search.svelte` (Pagefind) and `DistrictMap.svelte` (interactive stylised map).
+- `src/components/` — Header, Footer, Breadcrumbs, SectionHeading, FoodCard, EmptyState, MotifWheel, IkatDivider, Picture, AdSlot, plus islands `Search.svelte` (Pagefind) and `DistrictMap.svelte` (interactive stylised map).
 - `src/pages/` — `index.astro`, `foods/index.astro`, `foods/[slug].astro`, `districts/...`, `ingredients/...`, `festivals/...`, `search.astro`, `404.astro`, `sitemap.xml.ts`, `robots.txt.ts`.
 - `src/lib/` — `cms.ts`, `normalize.ts`, `content.ts`, `media.ts`, `seo.ts`, `labels.ts`, `urls.ts`, `env.ts`.
 - `src/styles/global.css` — design tokens, fonts, base styles, rich-text styles.
@@ -44,6 +45,6 @@ Pagefind indexes `<main data-pagefind-body>` at build time (search and 404 are e
 
 ## Notes
 
-- Remote image dimensions are not stored in PocketBase yet; cards use fixed `aspect-[3/2]` frames and lazy loading to limit layout shift. Phase 3 media variants add real dimensions.
+- Remote image dimensions come from the media manifest when R2 sync has run; without a manifest entry, cards use fixed `aspect-[3/2]` frames and lazy loading to limit layout shift.
 - Seeded cover images are illustrative cards, not photographs.
 - `svelte.config.js` needs `vitePreprocess({ script: true })` so TypeScript is stripped from `<script lang="ts">` before Vite's import analysis.

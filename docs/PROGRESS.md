@@ -2,13 +2,13 @@
 
 Track phase status here. Update after each verified phase or sub-task. See `docs/PLAN.md` for scope.
 
-| Phase                             | Status      | Notes                                                                                                                                                                                                                         |
-| --------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 0 — Repo and infrastructure | Done        | Payload removed; PocketBase Podman/Quadlet setup, root tooling, Astro + Svelte + Tailwind, `packages/media-sync` skeleton, Nginx templates, `scripts/rebuild.sh` verified                                                     |
-| Phase 1 — CMS schema and seed     | Done        | 10 migrations for 7 collections + API rules; 30 districts, 15 draft foods/sweets with steps/aliases/covers, 9 ingredients, 4 festivals seeded; idempotent seed and tests; Podman smoke tests passed                           |
-| Phase 2 — Public site             | Done        | Design system + fonts; home, map, foods, districts, ingredients, festivals, search, 404, sitemap, robots; JSON-LD, OG, Pagefind; 65 pages built and verified from seeded content; Playwright visual/interaction checks passed |
-| Phase 3 — Launch on VPS           | Not started | Nginx live, HTTPS, rebuild trigger, R2, backups                                                                                                                                                                               |
-| Phase 4 — v2 growth               | Not started | Contributions with credit + moderation, Odia routes                                                                                                                                                                           |
+| Phase                             | Status           | Notes                                                                                                                                                                                                                                                                  |
+| --------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase 0 — Repo and infrastructure | Done             | Payload removed; PocketBase Podman/Quadlet setup, root tooling, Astro + Svelte + Tailwind, `packages/media-sync` skeleton, Nginx templates, `scripts/rebuild.sh` verified                                                                                              |
+| Phase 1 — CMS schema and seed     | Done             | 10 migrations for 7 collections + API rules; 30 districts, 15 draft foods/sweets with steps/aliases/covers, 9 ingredients, 4 festivals seeded; idempotent seed and tests; Podman smoke tests passed                                                                    |
+| Phase 2 — Public site             | Done             | Design system + fonts; home, map, foods, districts, ingredients, festivals, search, 404, sitemap, robots; JSON-LD, OG, Pagefind; 65 pages built and verified from seeded content; Playwright visual/interaction checks passed                                          |
+| Phase 3 — Launch on VPS           | Done (repo side) | `pb-media-sync` complete (sync/reconcile/watch, AVIF/WebP variants, manifest, prune), web `<Picture>` manifest srcsets, auto-rebuild + systemd timers, backup script, analytics/verification/ads env hooks, R2 + operations runbooks. VPS provisioning stays owner-run |
+| Phase 4 — v2 growth               | Not started      | Contributions with credit + moderation, Odia routes, publish media-sync                                                                                                                                                                                                |
 
 ## Phase 1 notes for the owner
 
@@ -19,11 +19,18 @@ Track phase status here. Update after each verified phase or sub-task. See `docs
 
 ## Phase 2 notes for the owner
 
-- Env rename: `.env` now needs `CMS_URL=http://127.0.0.1:5050` instead of `PB_URL` (update any existing local `.env`; see `.env.example`). `MEDIA_BASE_URL` defaults to `/api/files`; `SITE_URL` defaults to `https://odisha.food`.
+- Env rename: `.env` now needs `CMS_URL=http://127.0.0.1:5050` instead of `PB_URL` (see `.env.example`). `MEDIA_BASE_URL` defaults to `/api/files`; `SITE_URL` defaults to `https://odisha.food`.
 - The public site only shows **published** foods plus their aliases and steps. Publishing or editing content in the dashboard requires a rebuild (`pnpm build` locally, or `deploy:web` on the VPS) to appear on the static site.
 - `apps/web/src/data/cms-snapshot.json` is a committed development fallback built from the public API while all 15 seeded foods were temporarily published in a disposable test instance. It is **not** production content: it still has illustrative covers and unreviewed seed facts. Run `pnpm cms:snapshot` after publishing real content to refresh it.
 - `pnpm build` uses live PocketBase when reachable, otherwise falls back to the snapshot with a warning. `scripts/rebuild.sh` sets `CMS_REQUIRE_LIVE=1` so production builds fail instead of deploying the snapshot.
 - `pnpm dev` proxies `/api` to PocketBase (images work); Pagefind search works only after `pnpm build`, and `pnpm preview` also proxies `/api` for local checks.
-- `astro check`/lint/tests/build all green; build output verifier checks canonical URLs, meta/OG tags, JSON-LD validity, internal links, sitemap and Pagefind output.
-- Visual/interaction checks done with Playwright against `astro preview`: home hero/search dropdown/map hydration + click-to-district, food page, mobile overflow (0 px), `/search/?q=rasagola` results, image loading, no console errors.
 - Fonts are self-hosted Fontsource subsets (Fraunces + Karla Latin, Baloo Bhaina 2 + Noto Serif Oriya for Odia). Favicon and default OG image are branded; seeded food covers remain illustrative cards.
+
+## Phase 3 notes for the owner
+
+- Repo-side launch tooling is done and verified locally; **nothing was run against your VPS, DNS, or Cloudflare account**. Follow `deploy/OPERATIONS.md` in order.
+- Complete steps you own: create R2 bucket + `media.odisha.food` custom domain + API token (`deploy/r2/README.md`), install Nginx templates and run certbot, install systemd timers from `deploy/systemd/` (adjust user/workdir/PATH), create superuser + seed + publish, enable Search Console/Bing + submit sitemap, optionally set analytics token and ad flag.
+- `MEDIA_MANIFEST` must be an **absolute** path in production (e.g. `/var/lib/odisha-food/media-manifest.json`) so media-sync (run from repo root) and the Astro build (run from `apps/web`) share the manifest. Without R2, leave `MEDIA_BASE_URL=/api/files`, `MEDIA_MANIFEST` unset, and Nginx proxies media to PocketBase.
+- `pnpm --filter pb-media-sync build` must run once after install (`pnpm install` does not build it); `scripts/auto-rebuild.sh` builds it on demand and skips media sync when R2 env vars are absent.
+- Verified locally: media-sync unit tests (18) with in-memory storage + real Sharp variants; CLI dry-run against disposable PocketBase (15 published images → 105 planned uploads, no writes); fake manifest build rendering AVIF/WebP `<picture>` srcsets on `foods/chhena-poda`; optional analytics/verification/ads env output; auto-rebuild no-op/rebuild detection with disposable PocketBase; backup script produced a valid PocketBase zip (includes `data.db`, `auxiliary.db`, `storage/`). MinIO integration could not be pulled from registries here, so real S3 uploads should be smoke-tested on the R2 bucket with `pnpm media:sync -- --dry-run` then `pnpm media:sync`.
+- Backup zip from PocketBase 0.40.6 already contains uploaded media; `scripts/backup.mjs` therefore downloads one zip (no separate Podman tar). Set `BACKUP_REMOTE` (rclone remote) so daily backups leave the VPS.

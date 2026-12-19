@@ -56,8 +56,21 @@ After changing published content, optionally refresh the development snapshot:
 pnpm cms:snapshot   # fetches the public API; only published entries are included
 ```
 
+## Production media, rebuilds and backups
+
+- **R2 media:** `deploy/r2/README.md` (bucket, `media.odisha.food` custom domain, API token) and `packages/media-sync/README.md`.
+  ```sh
+  pnpm --filter pb-media-sync build
+  pnpm media:sync -- --dry-run
+  pnpm media:sync
+  ```
+- **Automatic rebuilds:** `scripts/auto-rebuild.sh` checks a fingerprint of published content (`scripts/cms-version.mjs`), syncs media if R2 is configured, and rebuilds/deploys atomically only when something changed. Systemd units live in `deploy/systemd/`.
+- **Backups:** `pnpm backup` (or `scripts/backup.mjs`) downloads a PocketBase backup zip containing the SQLite database and uploaded media, keeps `BACKUP_KEEP_DAYS` days, and copies offsite with `rclone` when `BACKUP_REMOTE` is set.
+- **Launch runbook:** `deploy/OPERATIONS.md`; Nginx templates: `deploy/nginx/README.md`.
+
 ## Deploy (VPS)
 
 - CMS: `apps/cms/README.md` (rootless Podman + Quadlet)
 - Web: `deploy:web` runs `scripts/rebuild.sh`, which builds Astro and atomically switches `/var/www/odisha.food/current`
 - Nginx: `deploy/nginx/README.md`
+- Full launch and operations runbook: `deploy/OPERATIONS.md`

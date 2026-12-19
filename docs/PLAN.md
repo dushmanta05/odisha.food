@@ -146,6 +146,8 @@ Design system and layout, home/map/search, district/food/ingredient/festival pag
 
 Nginx vhosts live, HTTPS for admin subdomain, rebuild trigger, R2 bucket + `media.odisha.food` with `media-sync`, backups, Search Console, analytics, ad placeholders. Media may launch locally if R2 is not ready; switching later only changes `MEDIA_BASE_URL` and the manifest source.
 
+Done in repo: `packages/media-sync` CLI/library (sync/reconcile/watch, variants, manifest, prune), web `<Picture>` manifest srcsets, optional analytics/verification/ad placeholders, `scripts/auto-rebuild.sh` + systemd timers, `scripts/backup.mjs`, R2 and operations runbooks. Owner still runs the VPS-side steps in `deploy/OPERATIONS.md` (DNS/certbot, R2 bucket creation, systemd install, Search Console).
+
 ### Phase 4 — v2 growth
 
 Public submissions with credit and moderation, optional contributor accounts, full Odia bilingual routes, custom admin in SvelteKit/Go if needed, publish `media-sync` package.
