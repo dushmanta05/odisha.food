@@ -1,0 +1,163 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import MotifWheel from '../components/MotifWheel.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { aboutPageSchema, breadcrumbSchema } from '../lib/seo';
+import { AUTHOR, AUTHOR_EMAIL_URL } from '../lib/site';
+import { paths } from '../lib/urls';
+
+const site = Astro.site ?? new URL('https://odisha.food');
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'About', path: paths.about() }
+];
+const description =
+	'Why Odisha Food exists, how entries are reviewed, and who keeps the atlas running — built by Dushmanta (dush.in).';
+const sections = [
+	{
+		href: paths.foods(),
+		title: 'Foods & sweets',
+		text: 'Dishes, sweets and pithas with their Odia names, stories, local names, ingredients and step-by-step preparation.'
+	},
+	{
+		href: paths.districts(),
+		title: 'Districts',
+		text: 'All 30 districts of Odisha, grouped by region, with the foods, ingredients and festivals linked to each.'
+	},
+	{
+		href: paths.ingredients(),
+		title: 'Ingredients & produce',
+		text: 'The pantry behind Odia cooking — grains, vegetables, fruits, spices, dairy and seafood with their local names.'
+	},
+	{
+		href: paths.festivals(),
+		title: 'Festivals',
+		text: 'The festivals that shape the year’s table, from Rath Yatra in Puri to Raja Parba and Nuakhai.'
+	}
+];
+---
+
+<BaseLayout
+	title="About Odisha Food — A heritage atlas by Dushmanta"
+	description={description}
+	jsonLd={[breadcrumbSchema(crumbs, site), aboutPageSchema(site)]}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+			<Breadcrumbs items={crumbs} />
+			<div class="mt-6">
+				<SectionHeading
+					as="h1"
+					eyebrow="About the atlas"
+					title="Keeping Odia food on the table."
+					intro="Odisha Food is a living record of the dishes, sweets, ingredients, local names and festivals that make up Odia culinary heritage — collected in one place so they are easier to find, cook and pass on."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+		<div class="max-w-2xl space-y-12">
+			<section>
+				<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+					Why this archive exists
+				</h2>
+				<div class="rich-text mt-4">
+					<p>
+						Odisha’s food memory lives in many places — family kitchens, temple kitchens, weekly
+						markets, festival tables and the stories elders tell while cooking. Much of it is passed
+						on by memory and practice rather than written down, and regional names and methods
+						change from district to district.
+					</p>
+					<p>
+						This atlas brings those threads together. Each entry tries to record not only how a dish
+						is made, but where it comes from, what it is called in different places, why it matters
+						to the people who make it, and which ingredients and festivals belong with it.
+					</p>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+					What you will find
+				</h2>
+				<div class="mt-5 grid gap-4 sm:grid-cols-2">
+					{sections.map((section) => (
+						<a
+							href={section.href}
+							class="group rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+						>
+							<h3 class="font-display text-xl font-semibold text-ink group-hover:text-terracotta-dark">
+								{section.title}
+							</h3>
+							<p class="mt-2 text-sm leading-relaxed text-ink-soft">{section.text}</p>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<section>
+				<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+					How entries are made
+				</h2>
+				<div class="rich-text mt-4">
+					<p>
+						Every food, ingredient and festival page is added and reviewed by the editor before it
+						is published. The atlas is still growing: some entries are short, some regional details
+						need more research, and photographs are being collected.
+					</p>
+					<p>
+						If something is missing, misspelled, or told differently in your corner of Odisha, that
+						is valuable. Corrections, sources, family recipes and photographs are always welcome —
+						see the <a href={paths.contact()}>contact page</a>.
+					</p>
+					<p>
+						Public contributions with visible credit and moderation are planned for a later phase.
+						For now, Dushmanta adds and maintains the entries directly.
+					</p>
+				</div>
+			</section>
+		</div>
+
+		<aside class="lg:sticky lg:top-24">
+			<section class="rounded-3xl border border-line bg-paper-soft p-6">
+				<span
+					class="flex size-14 items-center justify-center rounded-full bg-terracotta text-cream"
+					aria-hidden="true"
+				>
+					<MotifWheel class="size-11" />
+				</span>
+				<p class="mt-5 text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+					Built by
+				</p>
+				<h2 class="font-display mt-1 text-2xl font-semibold text-ink">{AUTHOR.name}</h2>
+				<p class="mt-2 text-sm leading-relaxed text-ink-soft">
+					{AUTHOR.name} is the maker and editor of Odisha Food — building and maintaining the atlas
+					as an independent project.
+				</p>
+				<div class="mt-5 space-y-2 text-sm">
+					<a
+						href={AUTHOR.website}
+						rel="noopener"
+						class="block font-medium text-terracotta underline decoration-terracotta/30 underline-offset-4 transition hover:text-terracotta-dark"
+					>
+						dush.in ↗
+					</a>
+					<a
+						href={AUTHOR_EMAIL_URL}
+						class="block break-all font-medium text-terracotta underline decoration-terracotta/30 underline-offset-4 transition hover:text-terracotta-dark"
+					>
+						{AUTHOR.email}
+					</a>
+				</div>
+				<a
+					href={paths.contact()}
+					class="mt-5 inline-flex rounded-full bg-terracotta px-4 py-2 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
+				>
+					Get in touch
+				</a>
+			</section>
+		</aside>
+	</div>
+</BaseLayout>

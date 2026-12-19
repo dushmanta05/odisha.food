@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS, REGION_LABELS } from './labels';
 import type { Festival, Food, Ingredient } from './normalize';
+import { AUTHOR } from './site';
 import { paths } from './urls';
 
 export const SITE_NAME = 'Odisha Food';
@@ -60,7 +61,13 @@ export function organizationSchema(site: URL | string | undefined) {
 		name: SITE_NAME,
 		url: base.toString(),
 		logo: new URL('/favicon.svg', base).toString(),
-		description: DEFAULT_DESCRIPTION
+		description: DEFAULT_DESCRIPTION,
+		founder: {
+			'@type': 'Person',
+			name: AUTHOR.name,
+			url: AUTHOR.website
+		},
+		sameAs: [AUTHOR.website]
 	};
 }
 
@@ -187,6 +194,43 @@ export function festivalArticleSchema(
 }
 
 export const REGION_DESCRIPTION = (region: keyof typeof REGION_LABELS) => REGION_LABELS[region];
+
+export function aboutPageSchema(site: URL | string | undefined) {
+	const base = new URL(site ? site.toString() : 'https://odisha.food');
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'AboutPage',
+		name: 'About Odisha Food',
+		description:
+			'Why Odisha Food exists, how entries are reviewed, and who keeps the atlas running.',
+		url: new URL(paths.about(), base).toString(),
+		inLanguage: 'en',
+		mainEntity: {
+			'@type': 'Person',
+			name: AUTHOR.name,
+			url: AUTHOR.website,
+			email: AUTHOR.email
+		}
+	};
+}
+
+export function contactPageSchema(site: URL | string | undefined) {
+	const base = new URL(site ? site.toString() : 'https://odisha.food');
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'ContactPage',
+		name: 'Contact Odisha Food',
+		description: 'Reach Dushmanta with corrections, sources, recipes, photographs or questions.',
+		url: new URL(paths.contact(), base).toString(),
+		inLanguage: 'en',
+		mainEntity: {
+			'@type': 'Person',
+			name: AUTHOR.name,
+			url: AUTHOR.website,
+			email: AUTHOR.email
+		}
+	};
+}
 
 export function serializeJsonLd(value: unknown): string {
 	return JSON.stringify(value).replace(/</g, '\\u003c');

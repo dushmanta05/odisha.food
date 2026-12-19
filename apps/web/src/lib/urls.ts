@@ -9,6 +9,8 @@ export const paths = {
 	festivals: () => '/festivals/',
 	festival: (slug: string) => `/festivals/${slug}/`,
 	search: () => '/search/',
+	about: () => '/about/',
+	contact: () => '/contact/',
 	categoryAnchor: (category: string) => `/foods/#${category}`
 };
 

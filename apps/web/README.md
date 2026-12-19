@@ -27,7 +27,7 @@ Root shortcuts: `pnpm dev`, `pnpm build`, `pnpm check`, `pnpm test`.
 
 - `src/layouts/BaseLayout.astro` — head meta, canonical, OG/Twitter, JSON-LD, skip link, header/footer, Pagefind body marker.
 - `src/components/` — Header, Footer, Breadcrumbs, SectionHeading, FoodCard, EmptyState, MotifWheel, IkatDivider, Picture, AdSlot, plus islands `Search.svelte` (Pagefind) and `DistrictMap.svelte` (interactive stylised map).
-- `src/pages/` — `index.astro`, `foods/index.astro`, `foods/[slug].astro`, `districts/...`, `ingredients/...`, `festivals/...`, `search.astro`, `404.astro`, `sitemap.xml.ts`, `robots.txt.ts`.
+- `src/pages/` — `index.astro`, `foods/index.astro`, `foods/[slug].astro`, `districts/...`, `ingredients/...`, `festivals/...`, `about.astro`, `contact.astro`, `search.astro`, `404.astro`, `sitemap.xml.ts`, `robots.txt.ts`.
 - `src/lib/` — `cms.ts`, `normalize.ts`, `content.ts`, `media.ts`, `seo.ts`, `labels.ts`, `urls.ts`, `env.ts`.
 - `src/styles/global.css` — design tokens, fonts, base styles, rich-text styles.
 - `public/` — branded `favicon.svg`, default OG image `og-default.png`.

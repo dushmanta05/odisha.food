@@ -23,7 +23,9 @@ export const GET: APIRoute = async ({ site }) => {
 		paths.ingredients(),
 		...data.ingredients.map((ingredient) => paths.ingredient(ingredient.slug)),
 		paths.festivals(),
-		...data.festivals.map((festival) => paths.festival(festival.slug))
+		...data.festivals.map((festival) => paths.festival(festival.slug)),
+		paths.about(),
+		paths.contact()
 	];
 	const urls = [...new Set(routePaths)]
 		.map((route) => `\t<url>\n\t\t<loc>${escapeXml(base + route)}</loc>\n\t</url>`)

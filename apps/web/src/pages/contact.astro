@@ -1,0 +1,112 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, contactPageSchema } from '../lib/seo';
+import { AUTHOR, AUTHOR_EMAIL_URL } from '../lib/site';
+import { paths } from '../lib/urls';
+
+const site = Astro.site ?? new URL('https://odisha.food');
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'Contact', path: paths.contact() }
+];
+const description =
+	'Contact Odisha Food — reach Dushmanta at dushbehera05@gmail.com with corrections, sources, recipes, photographs or questions about Odia food.';
+---
+
+<BaseLayout
+	title="Contact — Odisha Food"
+	description={description}
+	jsonLd={[breadcrumbSchema(crumbs, site), contactPageSchema(site)]}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+			<Breadcrumbs items={crumbs} />
+			<div class="mt-6">
+				<SectionHeading
+					as="h1"
+					eyebrow="Get in touch"
+					title="Say hello or share a lead."
+					intro="Corrections, sources, family recipes, photographs or a story about Odia food — email is the best way to reach the atlas right now."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+		<div class="max-w-2xl space-y-10">
+			<section>
+				<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">What to send</h2>
+				<div class="rich-text mt-4">
+					<ul>
+						<li>
+							<strong>Corrections:</strong> a spelling, a local name, a district link or a fact that
+							needs fixing — sources are especially welcome.
+						</li>
+						<li>
+							<strong>Family recipes &amp; food memories:</strong> a dish from your home, village or
+							temple, with notes on how it is made and when it is eaten.
+						</li>
+						<li>
+							<strong>Photographs:</strong> real photos of dishes, markets, ingredients or festival
+							tables that you took or have permission to share.
+						</li>
+						<li>
+							<strong>Collaboration:</strong> research, translation, archiving or design help for
+							the atlas.
+						</li>
+					</ul>
+					<p>
+						Public contributions with visible credit and moderation are planned for a later phase.
+						Until then, email is the way to send a dish, photograph or regional name. Please only
+						send photographs you took yourself or have permission to share.
+					</p>
+				</div>
+			</section>
+
+			<section class="rounded-3xl border border-line bg-paper-soft p-6">
+				<h2 class="font-display text-xl font-semibold text-ink">A note on credit</h2>
+				<p class="mt-2 text-sm leading-relaxed text-ink-soft">
+					If your correction, recipe or photograph is used, you will be credited on the page when it
+					is published. Tell me the name and link you would like shown.
+				</p>
+			</section>
+		</div>
+
+		<aside class="lg:sticky lg:top-24">
+			<section class="rounded-3xl border border-line bg-paper-soft p-6">
+				<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Email</p>
+				<a
+					href={AUTHOR_EMAIL_URL}
+					class="font-display mt-2 block text-xl font-semibold break-all text-ink underline decoration-terracotta/40 underline-offset-4 transition hover:text-terracotta-dark"
+				>
+					{AUTHOR.email}
+				</a>
+				<p class="mt-3 text-sm leading-relaxed text-ink-soft">
+					I read every message and reply when I can. If you are writing about a specific dish or
+					page, put its name in the subject line.
+				</p>
+
+				<div class="mt-6 border-t border-line pt-5">
+					<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Made by</p>
+					<p class="mt-2 text-base font-medium text-ink">{AUTHOR.name}</p>
+					<a
+						href={AUTHOR.website}
+						rel="noopener"
+						class="mt-1 inline-block text-sm font-medium text-terracotta underline decoration-terracotta/30 underline-offset-4 transition hover:text-terracotta-dark"
+					>
+						dush.in ↗
+					</a>
+				</div>
+
+				<a
+					href={paths.about()}
+					class="mt-6 inline-flex text-sm font-semibold text-terracotta transition hover:text-terracotta-dark"
+				>
+					More about the atlas →
+				</a>
+			</section>
+		</aside>
+	</div>
+</BaseLayout>

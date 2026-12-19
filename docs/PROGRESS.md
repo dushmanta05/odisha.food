@@ -34,3 +34,8 @@ Track phase status here. Update after each verified phase or sub-task. See `docs
 - `pnpm --filter pb-media-sync build` must run once after install (`pnpm install` does not build it); `scripts/auto-rebuild.sh` builds it on demand and skips media sync when R2 env vars are absent.
 - Verified locally: media-sync unit tests (18) with in-memory storage + real Sharp variants; CLI dry-run against disposable PocketBase (15 published images → 105 planned uploads, no writes); fake manifest build rendering AVIF/WebP `<picture>` srcsets on `foods/chhena-poda`; optional analytics/verification/ads env output; auto-rebuild no-op/rebuild detection with disposable PocketBase; backup script produced a valid PocketBase zip (includes `data.db`, `auxiliary.db`, `storage/`). MinIO integration could not be pulled from registries here, so real S3 uploads should be smoke-tested on the R2 bucket with `pnpm media:sync -- --dry-run` then `pnpm media:sync`.
 - Backup zip from PocketBase 0.40.6 already contains uploaded media; `scripts/backup.mjs` therefore downloads one zip (no separate Podman tar). Set `BACKUP_REMOTE` (rclone remote) so daily backups leave the VPS.
+
+## Post-phase additions
+
+- Added `/about/` and `/contact/` pages, footer credit and `Person`/`AboutPage`/`ContactPage`/Organization `founder` JSON-LD for Dushmanta (dush.in, dushbehera05@gmail.com). Both pages are in the sitemap.
+- Seed forms (public contributions) are still Phase 4; the contact page currently uses `mailto:` only.
