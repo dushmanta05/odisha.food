@@ -18,6 +18,7 @@
 		"cms:logs": "podman-compose logs -f pocketbase",
 		"seed:cms": "node --env-file-if-exists=.env apps/cms/seed/seed.mjs",
 		"seed:covers": "python3 apps/cms/seed/generate_covers.py",
+		"cms:snapshot": "node --env-file-if-exists=.env scripts/cms-snapshot.mjs",
 		"deploy:web": "bash scripts/rebuild.sh"
 	},
 	"devDependencies": {

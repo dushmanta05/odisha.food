@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const PB_URL = (process.env.PB_URL || 'http://127.0.0.1:5050').replace(/\/$/, '');
+const PB_URL = (process.env.CMS_URL || 'http://127.0.0.1:5050').replace(/\/$/, '');
 const EMAIL = process.env.PB_ADMIN_EMAIL;
 const PASSWORD = process.env.PB_ADMIN_PASSWORD;
 const UPDATE = process.env.SEED_UPDATE === '1';

@@ -1,1 +1,161 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/karla/wght.css';
+@import '@fontsource/baloo-bhaina-2/latin-600.css';
+@import '@fontsource/baloo-bhaina-2/latin-700.css';
+@import '@fontsource/baloo-bhaina-2/oriya-600.css';
+@import '@fontsource/baloo-bhaina-2/oriya-700.css';
+@import '@fontsource/noto-serif-oriya/oriya-400.css';
+@import '@fontsource/noto-serif-oriya/oriya-600.css';
+
+@theme {
+	--font-display: 'Fraunces Variable', 'Baloo Bhaina 2', Georgia, serif;
+	--font-sans: 'Karla Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-odia: 'Noto Serif Oriya', 'Noto Sans Oriya', serif;
+	--font-odia-display: 'Baloo Bhaina 2', 'Noto Serif Oriya', serif;
+
+	--color-paper: #f7f1e3;
+	--color-paper-soft: #fbf8f0;
+	--color-paper-deep: #ede1c9;
+	--color-cream: #f6ebd6;
+	--color-ink: #2a2119;
+	--color-ink-soft: #5d4d3d;
+	--color-ink-faint: #85725e;
+	--color-line: #d8c8ab;
+	--color-terracotta: #a8452a;
+	--color-terracotta-dark: #7f3320;
+	--color-maroon: #6e2a35;
+	--color-indigo: #2f4a6d;
+	--color-olive: #4f6d4a;
+	--color-ochre: #a97a2a;
+}
+
+html {
+	background-color: var(--color-paper);
+	scroll-behavior: smooth;
+}
+
+body {
+	background-color: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background-color: color-mix(in srgb, var(--color-ochre) 35%, transparent);
+	color: var(--color-ink);
+}
+
+a,
+button,
+input,
+summary,
+[tabindex] {
+	outline-color: var(--color-terracotta);
+}
+
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--color-terracotta);
+		outline-offset: 3px;
+	}
+}
+
+.font-odia {
+	font-family: var(--font-odia);
+}
+
+.font-odia-display {
+	font-family: var(--font-odia-display);
+}
+
+.rich-text {
+	color: var(--color-ink-soft);
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.rich-text > * + * {
+	margin-top: 0.9rem;
+}
+
+.rich-text p {
+	margin: 0;
+}
+
+.rich-text a {
+	color: var(--color-terracotta);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.rich-text strong {
+	color: var(--color-ink);
+	font-weight: 600;
+}
+
+.rich-text ul,
+.rich-text ol {
+	padding-left: 1.35rem;
+}
+
+.rich-text ul {
+	list-style: disc;
+}
+
+.rich-text ol {
+	list-style: decimal;
+}
+
+.rich-text li + li {
+	margin-top: 0.35rem;
+}
+
+.rich-text h2,
+.rich-text h3 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	color: var(--color-ink);
+	line-height: 1.25;
+}
+
+.rich-text h2 {
+	font-size: 1.35rem;
+}
+
+.rich-text h3 {
+	font-size: 1.15rem;
+}
+
+.search-excerpt mark {
+	background-color: color-mix(in srgb, var(--color-ochre) 30%, transparent);
+	color: var(--color-ink);
+	padding: 0 0.15em;
+	border-radius: 0.2em;
+}
+
+.no-scrollbar {
+	scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

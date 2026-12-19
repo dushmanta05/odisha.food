@@ -1,0 +1,62 @@
+---
+import { CATEGORY_LABELS } from '../lib/labels';
+import { mediaUrl } from '../lib/media';
+import type { Food } from '../lib/normalize';
+import { paths } from '../lib/urls';
+import MotifWheel from './MotifWheel.astro';
+
+interface Props {
+	food: Food;
+	districtNames?: string[];
+	priority?: boolean;
+}
+const { food, districtNames = [], priority = false } = Astro.props;
+const cover = mediaUrl(food.cover);
+---
+
+<article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line/80 bg-paper-soft shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md">
+	<a href={paths.food(food.slug)} class="flex h-full flex-col">
+		<div class="relative aspect-[3/2] overflow-hidden bg-paper-deep">
+			{cover ? (
+				<img
+					src={cover}
+					alt={`${food.name} — cover image`}
+					width="1200"
+					height="800"
+					loading={priority ? 'eager' : 'lazy'}
+					decoding="async"
+					class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+				/>
+			) : (
+				<div class="flex h-full w-full items-center justify-center text-terracotta/50">
+					<MotifWheel class="size-24" />
+				</div>
+			)}
+			<span class="absolute top-4 left-4 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-terracotta-dark uppercase">
+				{CATEGORY_LABELS[food.category]}
+			</span>
+		</div>
+		<div class="flex flex-1 flex-col gap-2 p-5">
+			<h3 class="font-display text-2xl leading-tight font-semibold tracking-tight text-ink">
+				{food.name}
+			</h3>
+			{food.nameOdia && (
+				<p lang="or" class="font-odia text-base text-terracotta-dark">
+					{food.nameOdia}
+				</p>
+			)}
+			{food.shortDescription && (
+				<p class="text-sm leading-relaxed text-ink-soft">{food.shortDescription}</p>
+			)}
+			{districtNames.length > 0 && (
+				<div class="mt-auto flex flex-wrap gap-2 pt-3">
+					{districtNames.map((name) => (
+						<span class="rounded-full bg-paper-deep px-2.5 py-1 text-[11px] font-medium text-ink-soft">
+							{name}
+						</span>
+					))}
+				</div>
+			)}
+		</div>
+	</a>
+</article>

@@ -1,0 +1,68 @@
+---
+import IkatDivider from './IkatDivider.astro';
+import MotifWheel from './MotifWheel.astro';
+
+const year = new Date().getFullYear();
+const explore = [
+	{ href: '/foods/', label: 'Foods & Sweets' },
+	{ href: '/districts/', label: 'Districts' },
+	{ href: '/ingredients/', label: 'Ingredients' },
+	{ href: '/festivals/', label: 'Festivals' }
+];
+---
+
+<footer class="mt-24 border-t border-line bg-ink text-cream/75">
+	<IkatDivider class="h-3 w-full text-ochre/50" />
+	<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.6fr_1fr_1fr]">
+		<div class="max-w-md">
+			<div class="flex items-center gap-3">
+				<span class="flex size-10 items-center justify-center rounded-full bg-terracotta text-cream">
+					<MotifWheel class="size-8" />
+				</span>
+				<div class="leading-tight">
+					<p class="font-display text-xl font-semibold text-cream">Odisha Food</p>
+					<p lang="or" class="font-odia text-xs text-cream/60">
+						ଓଡ଼ିଶା ଖାଦ୍ୟ
+					</p>
+				</div>
+			</div>
+			<p class="mt-4 text-sm leading-relaxed text-cream/70">
+				A living record of Odia food heritage — the dishes, sweets, local names, ingredients and
+				festivals that bring Odisha to the table.
+			</p>
+		</div>
+		<nav aria-label="Explore">
+			<h2 class="font-display text-sm font-semibold tracking-wide text-cream uppercase">Explore</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				{explore.map((link) => (
+					<li>
+						<a href={link.href} class="transition-colors hover:text-ochre">
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<div>
+			<h2 class="font-display text-sm font-semibold tracking-wide text-cream uppercase">Archive</h2>
+			<p class="mt-4 text-sm leading-relaxed text-cream/65">
+				Every entry is reviewed before it is published. Regional names, family recipes and
+				photographs are added over time — contributions open in a later phase.
+			</p>
+			<a
+				href="/search/"
+				class="mt-4 inline-block text-sm text-ochre transition-colors hover:text-cream"
+			>
+				Search the atlas →
+			</a>
+		</div>
+	</div>
+	<div class="border-t border-cream/10">
+		<div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+			<p>© {year} Odisha Food. Made with care for Odia culinary heritage.</p>
+			<p class="font-odia" lang="or">
+				ଓଡ଼ିଶାର ରନ୍ଧନ ପରମ୍ପରା
+			</p>
+		</div>
+	</div>
+</footer>

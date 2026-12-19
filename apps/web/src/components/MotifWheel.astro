@@ -1,0 +1,41 @@
+---
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+const spokes = Array.from({ length: 24 }, (_, index) => {
+	const angle = (index * Math.PI) / 12;
+	const inner = index % 2 === 0 ? 50 : 76;
+	return {
+		x1: 100 + Math.cos(angle) * inner,
+		y1: 100 + Math.sin(angle) * inner,
+		x2: 100 + Math.cos(angle) * 96,
+		y2: 100 + Math.sin(angle) * 96,
+		width: index % 2 === 0 ? 3 : 2
+	};
+});
+---
+
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 200 200"
+	fill="none"
+	stroke="currentColor"
+	class={className}
+	aria-hidden="true"
+>
+	<circle cx="100" cy="100" r="96" stroke-width="3"></circle>
+	<circle cx="100" cy="100" r="76" stroke-width="2"></circle>
+	<circle cx="100" cy="100" r="50" stroke-width="3"></circle>
+	{spokes.map((spoke) => (
+		<line
+			x1={spoke.x1}
+			y1={spoke.y1}
+			x2={spoke.x2}
+			y2={spoke.y2}
+			stroke-width={spoke.width}
+			stroke-linecap="round"
+		/>
+	))}
+	<circle cx="100" cy="100" r="14" fill="currentColor" stroke="none"></circle>
+</svg>

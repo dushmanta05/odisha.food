@@ -1,0 +1,121 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { REGION_BLURBS, REGION_LABELS, REGION_ORDER } from '../../lib/labels';
+import { breadcrumbSchema } from '../../lib/seo';
+import { absoluteUrl, paths } from '../../lib/urls';
+
+const data = await getSiteData();
+const { districts, foods, ingredients, festivals } = data;
+const site = Astro.site ?? new URL('https://odisha.food');
+
+const itemListJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'Districts of Odisha',
+	numberOfItems: districts.length,
+	itemListElement: districts.map((district, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: district.name,
+		url: absoluteUrl(paths.district(district.slug), site)
+	}))
+};
+---
+
+<BaseLayout
+	title="Districts of Odisha — Explore Food by Region | Odisha Food"
+	description="Browse Odisha's 30 districts by region — coastal, northern, southern, KBK and western — and discover the foods, ingredients and festivals linked to each."
+	jsonLd={[
+		breadcrumbSchema(
+			[
+				{ name: 'Home', path: paths.home() },
+				{ name: 'Districts', path: paths.districts() }
+			],
+			site
+		),
+		itemListJsonLd
+	]}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+			<Breadcrumbs
+				items={[
+					{ name: 'Home', path: paths.home() },
+					{ name: 'Districts', path: paths.districts() }
+				]}
+			/>
+			<div class="mt-6">
+				<SectionHeading
+					as="h1"
+					eyebrow="Across the state"
+					title="The districts of Odisha"
+					intro="Odisha's 30 districts each sit in a different food landscape. Pick a district to see the dishes, ingredients and festivals linked to it."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-6xl space-y-14 px-5 py-14 sm:px-8">
+		{REGION_ORDER.map((region) => {
+			const regionDistricts = districts.filter((district) => district.region === region);
+			if (regionDistricts.length === 0) return null;
+			return (
+				<section>
+					<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">
+						{REGION_LABELS[region]}
+					</h2>
+					<p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+						{REGION_BLURBS[region]}
+					</p>
+					<div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{regionDistricts.map((district) => {
+							const foodCount = foods.filter((food) =>
+								food.districtSlugs.includes(district.slug)
+							).length;
+							const ingredientCount = ingredients.filter((ingredient) =>
+								ingredient.districtSlugs.includes(district.slug)
+							).length;
+							const festivalCount = festivals.filter((festival) =>
+								festival.districtSlugs.includes(district.slug)
+							).length;
+							return (
+								<a
+									href={paths.district(district.slug)}
+									class="group flex flex-col overflow-hidden rounded-3xl border border-line bg-paper-soft transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+								>
+									<span
+										class="h-1.5 w-full"
+										style={`background-color: ${district.accent || '#a8452a'}`}
+										aria-hidden="true"
+									/>
+									<span class="flex flex-1 flex-col p-5">
+										<span class="flex items-start justify-between gap-3">
+											<span class="font-display text-2xl leading-tight font-semibold text-ink group-hover:text-terracotta-dark">
+												{district.name}
+											</span>
+											<span class="mt-1 shrink-0 text-lg text-terracotta opacity-0 transition group-hover:opacity-100">
+												→
+											</span>
+										</span>
+										<span class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
+											<span>
+												{foodCount} {foodCount === 1 ? 'food' : 'foods'}
+											</span>
+											<span>{ingredientCount} ingredients</span>
+											<span>
+												{festivalCount} {festivalCount === 1 ? 'festival' : 'festivals'}
+											</span>
+										</span>
+									</span>
+								</a>
+							);
+						})}
+					</div>
+				</section>
+			);
+		})}
+	</div>
+</BaseLayout>

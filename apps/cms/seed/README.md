@@ -18,7 +18,7 @@ Starter content for odisha.food, seeded as **drafts** for owner review. Nothing 
 From the repo root with a running PocketBase and a superuser:
 
 ```sh
-# .env holds PB_ADMIN_EMAIL and PB_ADMIN_PASSWORD (and optionally PB_URL)
+# .env holds PB_ADMIN_EMAIL and PB_ADMIN_PASSWORD (and optionally CMS_URL)
 pnpm seed:cms
 ```
 
@@ -33,6 +33,10 @@ pnpm seed:cms
 1. Open the admin dashboard and review each draft: confirm facts, add source citations, replace the illustrative cover with a real photo, then switch `status` to `published`.
 2. Public API rules expose only `published` foods and their aliases/steps. Reference collections (districts, ingredients, festivals) are public read-only.
 3. PocketBase file fields are not protected (`protected: false`) so public pages can load images without file tokens. Uploaded files for draft records are therefore reachable by their full URL; do not upload private material. This is acceptable for public food photos but worth knowing.
+
+## Snapshot for the web build
+
+`pnpm cms:snapshot` (from repo root, `CMS_URL` from `.env`) downloads the public API — published foods, their aliases/steps, districts, ingredients and festivals — into `apps/web/src/data/cms-snapshot.json`. Local builds use it only when PocketBase is unreachable; production builds set `CMS_REQUIRE_LIVE=1`. Refresh the snapshot after publishing real content; running it while everything is still a draft warns and writes empty food lists.
 
 ## Tests
 

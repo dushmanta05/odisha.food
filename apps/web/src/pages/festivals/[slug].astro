@@ -1,0 +1,112 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FoodCard from '../../components/FoodCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { bySlug, foodsForFestival, resolveSlugs } from '../../lib/content';
+import type { Festival } from '../../lib/normalize';
+import { breadcrumbSchema, festivalArticleSchema, metaDescription, stripHtml } from '../../lib/seo';
+import { paths } from '../../lib/urls';
+
+export async function getStaticPaths() {
+	const data = await getSiteData();
+	return data.festivals.map((festival) => ({
+		params: { slug: festival.slug },
+		props: { festival }
+	}));
+}
+
+interface Props {
+	festival: Festival;
+}
+
+const { festival } = Astro.props;
+const data = await getSiteData();
+const districtMap = bySlug(data.districts);
+const districts = resolveSlugs(festival.districtSlugs, districtMap);
+const festivalFoods = foodsForFestival(data, festival);
+const districtNames = new Map(data.districts.map((district) => [district.slug, district.name]));
+const site = Astro.site ?? new URL('https://odisha.food');
+
+const description = metaDescription(
+	stripHtml(festival.descriptionHtml),
+	festival.timing,
+	`${festival.name} in Odisha — foods, timing and places.`
+);
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'Festivals', path: paths.festivals() },
+	{ name: festival.name, path: paths.festival(festival.slug) }
+];
+const jsonLd = [breadcrumbSchema(crumbs, site), festivalArticleSchema(festival, { site })];
+---
+
+<BaseLayout
+	title={`${festival.name} — Foods, Timing & Traditions | Odisha Food`}
+	description={description}
+	type="article"
+	jsonLd={jsonLd}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+			<Breadcrumbs items={crumbs} />
+			<p class="mt-6 text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Festival</p>
+			<div class="mt-2 flex flex-wrap items-center gap-4">
+				<h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+					{festival.name}
+				</h1>
+				{festival.timing && (
+					<span class="rounded-full bg-paper-deep px-3.5 py-1.5 text-sm font-medium text-ink-soft">
+						{festival.timing}
+					</span>
+				)}
+			</div>
+			{districts.length > 0 && (
+				<div class="mt-5 flex flex-wrap gap-2">
+					{districts.map((district) => (
+						<a
+							href={paths.district(district.slug)}
+							class="rounded-full border border-line bg-paper px-3 py-1 text-sm text-ink-soft transition hover:border-terracotta hover:text-terracotta-dark"
+						>
+							{district.name}
+						</a>
+					))}
+				</div>
+			)}
+			{stripHtml(festival.descriptionHtml) && (
+				<div class="rich-text mt-7 max-w-2xl" set:html={festival.descriptionHtml} />
+			)}
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+		{festivalFoods.length > 0 && (
+			<section>
+				<div class="flex flex-wrap items-end justify-between gap-3">
+					<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">
+						Foods of {festival.name}
+					</h2>
+					<a
+						href={paths.foods()}
+						class="text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+					>
+						All foods →
+					</a>
+				</div>
+				<div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{festivalFoods.map((food) => (
+						<FoodCard
+							food={food}
+							districtNames={food.districtSlugs.map((slug) => districtNames.get(slug) ?? slug)}
+						/>
+					))}
+				</div>
+			</section>
+		)}
+		{festivalFoods.length === 0 && (
+			<p class="text-sm text-ink-soft">
+				Foods linked to this festival are still being added to the atlas.
+			</p>
+		)}
+	</div>
+</BaseLayout>

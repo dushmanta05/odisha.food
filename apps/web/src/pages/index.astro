@@ -1,20 +1,329 @@
 ---
-import '../styles/global.css';
+import DistrictMap from '../components/DistrictMap.svelte';
+import EmptyState from '../components/EmptyState.astro';
+import FoodCard from '../components/FoodCard.astro';
+import IkatDivider from '../components/IkatDivider.astro';
+import MotifWheel from '../components/MotifWheel.astro';
+import Search from '../components/Search.svelte';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../lib/cms';
+import { featuredFoods } from '../lib/content';
+import {
+	CATEGORY_BLURBS,
+	CATEGORY_LABELS,
+	CATEGORY_ORDER,
+	REGION_BLURBS,
+	REGION_LABELS,
+	REGION_ORDER
+} from '../lib/labels';
+import { stripHtml } from '../lib/seo';
+import { paths } from '../lib/urls';
+
+const data = await getSiteData();
+const { districts, foods, ingredients, festivals } = data;
+const districtNames = new Map(districts.map((district) => [district.slug, district.name]));
+const featured = featuredFoods(foods, 6);
+const heroFood = featured[0];
+const categories = CATEGORY_ORDER.filter((category) =>
+	foods.some((food) => food.category === category)
+);
+const stats = [
+	{ value: foods.length, label: 'foods & sweets', href: paths.foods() },
+	{ value: districts.length, label: 'districts', href: paths.districts() },
+	{ value: ingredients.length, label: 'ingredients', href: paths.ingredients() },
+	{ value: festivals.length, label: 'festivals', href: paths.festivals() }
+];
+const mapDistricts = districts.map((district) => ({
+	slug: district.slug,
+	name: district.name,
+	region: district.region,
+	accent: district.accent,
+	lat: district.lat,
+	lng: district.lng
+}));
+const site = Astro.site ?? new URL('https://odisha.food');
+const websiteJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Odisha Food',
+	url: site.toString(),
+	description:
+		'A living atlas of Odia cuisine: dishes, sweets, local names, ingredients, districts and festivals.',
+	inLanguage: 'en',
+	potentialAction: {
+		'@type': 'SearchAction',
+		target: {
+			'@type': 'EntryPoint',
+			urlTemplate: new URL('/search/?q={search_term_string}', site).toString()
+		},
+		'query-input': 'required name=search_term_string'
+	}
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Odisha Food</title>
-	</head>
-	<body class="bg-stone-50 text-stone-900">
-		<main class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-2 p-8 text-center">
-			<h1 class="text-4xl font-semibold">Odisha Food</h1>
-			<p class="text-stone-600">A heritage atlas of Odia cuisine.</p>
-		</main>
-	</body>
-</html>
+<BaseLayout
+	title="Odisha Food — A heritage atlas of Odia cuisine"
+	description="Explore Odisha's food heritage: iconic dishes and sweets, their Odia names, districts, festivals, ingredients and how they are prepared."
+	jsonLd={[websiteJsonLd]}
+>
+	<section class="relative overflow-hidden border-b border-line">
+		<div
+			class="pointer-events-none absolute -top-28 -right-24 hidden size-[460px] text-ochre/15 md:block"
+			aria-hidden="true"
+		>
+			<MotifWheel class="size-full" />
+		</div>
+		<div class="relative mx-auto grid max-w-6xl gap-12 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+			<div class="max-w-2xl">
+				<p class="text-xs font-semibold tracking-[0.22em] text-terracotta uppercase">
+					A heritage atlas of Odia cuisine
+				</p>
+				<h1 class="mt-4 font-display text-5xl leading-[1.04] font-semibold tracking-tight text-balance text-ink sm:text-6xl">
+					Food of Odisha, <em class="text-terracotta">dish by dish.</em>
+				</h1>
+				<p lang="or" class="font-odia mt-4 text-xl text-terracotta-dark">
+					ଓଡ଼ିଶାର ଖାଦ୍ୟ ପରମ୍ପରା
+				</p>
+				<p class="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+					From temple kitchens and coastal markets to forest millets and festival pithas — discover
+					the dishes, sweets, local names and ingredients that make Odia food.
+				</p>
+				<div class="mt-8 max-w-xl">
+					<Search client:load />
+				</div>
+				<div class="mt-6 flex flex-wrap gap-3">
+					<a
+						href={paths.foods()}
+						class="inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
+					>
+						Explore foods & sweets
+					</a>
+					<a
+						href={paths.districts()}
+						class="inline-flex items-center gap-2 rounded-full border border-line bg-paper-soft px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-terracotta hover:text-terracotta-dark"
+					>
+						Browse districts
+					</a>
+				</div>
+			</div>
+
+			{heroFood && (
+				<div class="mx-auto w-full max-w-md">
+					<p class="mb-3 text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+						From the atlas
+					</p>
+					<FoodCard
+						food={heroFood}
+						priority
+						districtNames={heroFood.districtSlugs.map((slug) => districtNames.get(slug) ?? slug)}
+					/>
+				</div>
+			)}
+		</div>
+
+		<div class="relative mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+			<dl class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-4">
+				{stats.map((stat) => (
+					<a
+						href={stat.href}
+						class="group bg-paper-soft px-5 py-5 transition-colors hover:bg-paper-deep/60"
+					>
+						<dt class="text-xs font-medium tracking-wide text-ink-faint uppercase">{stat.label}</dt>
+						<dd class="font-display mt-1 text-3xl font-semibold text-ink group-hover:text-terracotta-dark">
+							{stat.value}
+						</dd>
+					</a>
+				))}
+			</dl>
+		</div>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+		<SectionHeading
+			eyebrow="The districts"
+			title="Thirty districts, one table"
+			intro="Odisha's kitchens change with the land — paddy fields and coastline in the east, sal forests and hills in the north and south, and millet country in the west. Start with a district."
+		/>
+		<div class="mt-10">
+			<DistrictMap client:visible districts={mapDistricts} />
+		</div>
+		<div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+			{REGION_ORDER.map((region) => {
+				const regionDistricts = districts.filter((district) => district.region === region);
+				return (
+					<div>
+						<h3 class="font-display text-xl font-semibold text-ink">{REGION_LABELS[region]}</h3>
+						<p class="mt-1 text-sm leading-relaxed text-ink-soft">{REGION_BLURBS[region]}</p>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							{regionDistricts.map((district) => (
+								<li>
+									<a
+										href={paths.district(district.slug)}
+										class="inline-block rounded-full border border-line bg-paper-soft px-3 py-1 text-xs font-medium text-ink-soft transition hover:border-terracotta hover:text-terracotta-dark"
+									>
+										{district.name}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				);
+			})}
+		</div>
+		<div class="mt-8">
+			<a
+				href={paths.districts()}
+				class="text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+			>
+				See all {districts.length} districts →
+			</a>
+		</div>
+	</section>
+
+	<IkatDivider class="mx-auto h-3 w-64 text-terracotta/40" />
+
+	{featured.length > 0 && (
+		<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+			<div class="flex flex-wrap items-end justify-between gap-4">
+				<SectionHeading
+					eyebrow="From the kitchen"
+					title="Foods to know first"
+					intro="A starting point for exploring Odia cuisine — sweets from temple towns, everyday comfort food and festive pithas."
+				/>
+				<a
+					href={paths.foods()}
+					class="shrink-0 text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+				>
+					All foods →
+				</a>
+			</div>
+			<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{featured.map((food) => (
+					<FoodCard
+						food={food}
+						districtNames={food.districtSlugs.map((slug) => districtNames.get(slug) ?? slug)}
+					/>
+				))}
+			</div>
+		</section>
+	)}
+
+	{categories.length > 0 && (
+		<section class="border-y border-line bg-paper-soft/60">
+			<div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+				<SectionHeading
+					eyebrow="Browse"
+					title="By kind of dish"
+					intro="Sweets and pithas, rice and dal, street snacks and festive plates — follow the thread that interests you."
+				/>
+				<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{categories.map((category) => {
+						const count = foods.filter((food) => food.category === category).length;
+						return (
+							<a
+								href={paths.categoryAnchor(category)}
+								class="group rounded-3xl border border-line bg-paper p-6 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+							>
+								<div class="flex items-center justify-between gap-4">
+									<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
+										{CATEGORY_LABELS[category]}
+									</h3>
+									<span class="rounded-full bg-paper-deep px-3 py-1 text-xs font-semibold text-ink-soft">
+										{count}
+									</span>
+								</div>
+								<p class="mt-2 text-sm leading-relaxed text-ink-soft">
+									{CATEGORY_BLURBS[category]}
+								</p>
+							</a>
+						);
+					})}
+				</div>
+			</div>
+		</section>
+	)}
+
+	{festivals.length > 0 && (
+		<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+			<div class="flex flex-wrap items-end justify-between gap-4">
+				<SectionHeading
+					eyebrow="Around the year"
+					title="Festivals & their foods"
+					intro="Festival tables are where Odisha's food memory is strongest — chariots and rasagola, monsoon swings and poda pitha."
+				/>
+				<a
+					href={paths.festivals()}
+					class="shrink-0 text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+				>
+					All festivals →
+				</a>
+			</div>
+			<div class="mt-10 grid gap-5 md:grid-cols-2">
+				{festivals.map((festival) => (
+					<a
+						href={paths.festival(festival.slug)}
+						class="group rounded-3xl border border-line bg-paper-soft p-6 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+					>
+						<div class="flex flex-wrap items-center gap-3">
+							<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
+								{festival.name}
+							</h3>
+							{festival.timing && (
+								<span class="rounded-full bg-paper-deep px-3 py-1 text-xs font-medium text-ink-soft">
+									{festival.timing}
+								</span>
+							)}
+						</div>
+						<p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-soft">
+							{stripHtml(festival.descriptionHtml)}
+						</p>
+						{festival.foodSlugs.length > 0 && (
+							<p class="mt-4 text-xs font-semibold tracking-wide text-terracotta uppercase">
+								{festival.foodSlugs.length} {festival.foodSlugs.length === 1 ? 'food' : 'foods'}{' '}
+								linked
+							</p>
+						)}
+					</a>
+				))}
+			</div>
+		</section>
+	)}
+
+	{foods.length === 0 && (
+		<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+			<EmptyState
+				title="The first recipes are being prepared"
+				body="Published foods will appear here once they are reviewed. Browse the districts in the meantime."
+			/>
+		</section>
+	)}
+
+	<section class="mx-auto max-w-6xl px-5 pb-4 sm:px-8">
+		<div class="relative overflow-hidden rounded-[2rem] border border-line bg-ink px-6 py-12 text-cream sm:px-12">
+			<div
+				class="pointer-events-none absolute -right-16 -bottom-20 size-72 text-ochre/20"
+				aria-hidden="true"
+			>
+				<MotifWheel class="size-full" />
+			</div>
+			<div class="relative max-w-2xl">
+				<p class="text-xs font-semibold tracking-[0.22em] text-ochre uppercase">
+					Why this atlas exists
+				</p>
+				<h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+					A recipe box for a whole state.
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-cream/75">
+					Many Odia dishes live in family kitchens, temple traditions and local memory. This atlas
+					brings them together — with their Odia names, the towns they come from, and the hands that
+					make them — so they are easier to find, cook and keep alive.
+				</p>
+				<p class="mt-3 text-sm leading-relaxed text-cream/60">
+					Every entry is reviewed before it is published. Community contributions with credit and
+					moderation are planned for a later phase.
+				</p>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

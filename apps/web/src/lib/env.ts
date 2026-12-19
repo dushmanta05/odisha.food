@@ -1,0 +1,26 @@
+import { z } from 'zod';
+
+const raw = import.meta.env as Record<string, string | undefined>;
+
+function clean(value: string | undefined): string | undefined {
+	const trimmed = value?.trim();
+	return trimmed ? trimmed : undefined;
+}
+
+const envSchema = z.object({
+	cmsUrl: z.url().default('http://127.0.0.1:5050'),
+	mediaBaseUrl: z.string().min(1).default('/api/files'),
+	requireLive: z.boolean().default(false)
+});
+
+const parsed = envSchema.parse({
+	cmsUrl: clean(raw.CMS_URL),
+	mediaBaseUrl: clean(raw.MEDIA_BASE_URL)?.replace(/\/+$/, ''),
+	requireLive: ['1', 'true', 'yes'].includes((clean(raw.CMS_REQUIRE_LIVE) ?? '').toLowerCase())
+});
+
+export const env = {
+	cmsUrl: parsed.cmsUrl.replace(/\/+$/, ''),
+	mediaBaseUrl: parsed.mediaBaseUrl,
+	requireLive: parsed.requireLive
+};

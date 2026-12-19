@@ -1,0 +1,98 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { breadcrumbSchema, stripHtml } from '../../lib/seo';
+import { absoluteUrl, paths } from '../../lib/urls';
+
+const data = await getSiteData();
+const { festivals } = data;
+const site = Astro.site ?? new URL('https://odisha.food');
+
+const itemListJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'Odia festivals and their foods',
+	numberOfItems: festivals.length,
+	itemListElement: festivals.map((festival, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: festival.name,
+		url: absoluteUrl(paths.festival(festival.slug), site)
+	}))
+};
+---
+
+<BaseLayout
+	title="Festivals & Their Foods in Odisha | Odisha Food"
+	description="From Rath Yatra in Puri to Raja Parba and Nuakhai, discover the Odia festivals that shape the year's sweets, pithas and shared meals."
+	jsonLd={[
+		breadcrumbSchema(
+			[
+				{ name: 'Home', path: paths.home() },
+				{ name: 'Festivals', path: paths.festivals() }
+			],
+			site
+		),
+		itemListJsonLd
+	]}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+			<Breadcrumbs
+				items={[
+					{ name: 'Home', path: paths.home() },
+					{ name: 'Festivals', path: paths.festivals() }
+				]}
+			/>
+			<div class="mt-6">
+				<SectionHeading
+					as="h1"
+					eyebrow="The ritual year"
+					title="Festivals & their foods"
+					intro="In Odisha, festivals are tasted as much as they are seen — each one brings its own sweets, pithas and shared plates. Explore the festivals that shape the year's menu."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+		{festivals.length === 0 ? (
+			<EmptyState
+				title="Festivals are being added"
+				body="Entries will appear here as they are reviewed and published."
+			/>
+		) : (
+			<div class="grid gap-5 md:grid-cols-2">
+				{festivals.map((festival) => (
+					<a
+						href={paths.festival(festival.slug)}
+						class="group flex h-full flex-col rounded-3xl border border-line bg-paper-soft p-6 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+					>
+						<div class="flex flex-wrap items-center gap-3">
+							<h2 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
+								{festival.name}
+							</h2>
+							{festival.timing && (
+								<span class="rounded-full bg-paper-deep px-3 py-1 text-xs font-medium text-ink-soft">
+									{festival.timing}
+								</span>
+							)}
+						</div>
+						<p class="mt-3 text-sm leading-relaxed text-ink-soft">
+							{stripHtml(festival.descriptionHtml)}
+						</p>
+						{festival.foodSlugs.length > 0 && (
+							<p class="mt-auto pt-4 text-xs font-semibold tracking-wide text-terracotta uppercase">
+								{festival.foodSlugs.length} {festival.foodSlugs.length === 1 ? 'food' : 'foods'}{' '}
+								linked
+							</p>
+						)}
+					</a>
+				))}
+			</div>
+		)}
+	</div>
+</BaseLayout>

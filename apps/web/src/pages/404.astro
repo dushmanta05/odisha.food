@@ -1,0 +1,48 @@
+---
+import MotifWheel from '../components/MotifWheel.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { paths } from '../lib/urls';
+---
+
+<BaseLayout
+	title="Page not found | Odisha Food"
+	description="The page you were looking for is not on the Odisha Food atlas."
+	noindex
+	indexable={false}
+>
+	<section class="mx-auto flex max-w-3xl flex-col items-center px-5 py-20 text-center sm:px-8 sm:py-28">
+		<div class="flex size-20 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
+			<MotifWheel class="size-14" />
+		</div>
+		<p class="mt-8 text-xs font-semibold tracking-[0.22em] text-terracotta uppercase">
+			404 · Page not found
+		</p>
+		<h1 class="font-display mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+			This dish isn't on the table.
+		</h1>
+		<p class="mt-4 max-w-md text-base leading-relaxed text-ink-soft">
+			The page may have moved, or the recipe hasn't been published yet. Try searching the atlas or
+			browsing from the beginning.
+		</p>
+		<div class="mt-8 flex flex-wrap justify-center gap-3">
+			<a
+				href={paths.home()}
+				class="rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
+			>
+				Back to home
+			</a>
+			<a
+				href={paths.foods()}
+				class="rounded-full border border-line bg-paper-soft px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-terracotta hover:text-terracotta-dark"
+			>
+				Browse foods
+			</a>
+			<a
+				href={paths.search()}
+				class="rounded-full border border-line bg-paper-soft px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-terracotta hover:text-terracotta-dark"
+			>
+				Search
+			</a>
+		</div>
+	</section>
+</BaseLayout>

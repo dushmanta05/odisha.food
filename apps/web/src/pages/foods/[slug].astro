@@ -1,0 +1,341 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FoodCard from '../../components/FoodCard.astro';
+import MotifWheel from '../../components/MotifWheel.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { bySlug, relatedFoods, resolveSlugs } from '../../lib/content';
+import { CATEGORY_LABELS, REGION_LABELS } from '../../lib/labels';
+import { mediaUrl } from '../../lib/media';
+import type { Food } from '../../lib/normalize';
+import { breadcrumbSchema, metaDescription, recipeSchema, stripHtml } from '../../lib/seo';
+import { absoluteUrl, paths } from '../../lib/urls';
+
+export async function getStaticPaths() {
+	const data = await getSiteData();
+	return data.foods.map((food) => ({ params: { slug: food.slug }, props: { food } }));
+}
+
+interface Props {
+	food: Food;
+}
+
+const { food } = Astro.props;
+const data = await getSiteData();
+const districtMap = bySlug(data.districts);
+const ingredientMap = bySlug(data.ingredients);
+const festivalMap = bySlug(data.festivals);
+const districts = resolveSlugs(food.districtSlugs, districtMap);
+const ingredients = resolveSlugs(food.ingredientSlugs, ingredientMap);
+const festivals = resolveSlugs(food.festivalSlugs, festivalMap);
+const related = relatedFoods(data, food, 3);
+const districtNames = new Map(data.districts.map((district) => [district.slug, district.name]));
+const cover = mediaUrl(food.cover);
+const site = Astro.site ?? new URL('https://odisha.food');
+const canonicalImage = cover ? absoluteUrl(cover, site) : absoluteUrl('/og-default.png', site);
+
+const title = `${food.name} — Odia ${CATEGORY_LABELS[food.category]} | Odisha Food`;
+const description = metaDescription(
+	food.shortDescription,
+	stripHtml(food.descriptionHtml),
+	stripHtml(food.significanceHtml)
+);
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'Foods', path: paths.foods() },
+	{ name: food.name, path: paths.food(food.slug) }
+];
+const jsonLd = [
+	breadcrumbSchema(crumbs, site),
+	recipeSchema(food, {
+		site,
+		image: canonicalImage,
+		ingredients: ingredients.map((ingredient) => ingredient.name),
+		aliases: food.aliases.map((alias) => alias.name)
+	})
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	image={canonicalImage}
+	type="article"
+	jsonLd={jsonLd}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+			<Breadcrumbs items={crumbs} />
+			<div class="mt-7 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+				<div>
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="rounded-full bg-terracotta/10 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-terracotta-dark uppercase">
+							{CATEGORY_LABELS[food.category]}
+						</span>
+						{districts.map((district) => (
+							<a
+								href={paths.district(district.slug)}
+								class="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft transition hover:border-terracotta hover:text-terracotta-dark"
+							>
+								{district.name}
+							</a>
+						))}
+					</div>
+					<h1 class="font-display mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+						{food.name}
+					</h1>
+					{food.nameOdia && (
+						<p lang="or" class="font-odia mt-3 text-2xl text-terracotta-dark sm:text-3xl">
+							{food.nameOdia}
+						</p>
+					)}
+					{food.shortDescription && (
+						<p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
+							{food.shortDescription}
+						</p>
+					)}
+					{food.aliases.length > 0 && (
+						<div class="mt-6">
+							<p class="text-[11px] font-semibold tracking-[0.18em] text-ink-faint uppercase">
+								Also known as
+							</p>
+							<ul class="mt-2 flex flex-wrap gap-2">
+								{food.aliases.map((alias) => (
+									<li class="rounded-full bg-paper-deep px-3 py-1 text-sm text-ink-soft">
+										<span class="font-medium text-ink">{alias.name}</span>
+										{alias.nameOdia && (
+											<span lang="or" class="font-odia ml-1.5 text-ink-soft">
+												{alias.nameOdia}
+											</span>
+										)}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+				</div>
+
+				<div>
+					{cover ? (
+						<img
+							src={cover}
+							alt={`${food.name}${food.nameOdia ? ` (${food.nameOdia})` : ''}`}
+							width="1200"
+							height="800"
+							loading="eager"
+							decoding="async"
+							class="aspect-[3/2] w-full rounded-3xl border border-line object-cover shadow-sm"
+						/>
+					) : (
+						<div class="flex aspect-[3/2] w-full items-center justify-center rounded-3xl border border-line bg-paper-deep text-terracotta/40">
+							<MotifWheel class="size-28" />
+						</div>
+					)}
+					{food.credit && <p class="mt-2 text-xs text-ink-faint">Credit: {food.credit}</p>}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto grid max-w-6xl gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+		<div class="min-w-0 space-y-12">
+			{stripHtml(food.descriptionHtml) && (
+				<section>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">The dish</h2>
+					<div class="rich-text mt-4 max-w-2xl" set:html={food.descriptionHtml} />
+				</section>
+			)}
+
+			{stripHtml(food.significanceHtml) && (
+				<section>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+						Why it matters
+					</h2>
+					<div class="rich-text mt-4 max-w-2xl" set:html={food.significanceHtml} />
+				</section>
+			)}
+
+			{food.steps.length > 0 && (
+				<section>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">Preparation</h2>
+					<p class="mt-2 text-sm text-ink-soft">
+						The method as recorded in the atlas — adjust quantities and timing to your kitchen.
+					</p>
+					<ol class="mt-6 space-y-5">
+						{food.steps.map((step) => (
+							<li class="flex gap-4 rounded-3xl border border-line bg-paper-soft p-5">
+								<span class="font-display flex size-9 shrink-0 items-center justify-center rounded-full bg-terracotta text-base font-semibold text-cream">
+									{step.number}
+								</span>
+								<div class="min-w-0">
+									<div class="rich-text max-w-none" set:html={step.instructionHtml} />
+									{step.image && (
+										<img
+											src={mediaUrl(step.image) ?? ''}
+											alt={`${food.name} — step ${step.number}`}
+											width="800"
+											height="600"
+											loading="lazy"
+											decoding="async"
+											class="mt-4 aspect-[4/3] w-full max-w-sm rounded-2xl border border-line object-cover"
+										/>
+									)}
+								</div>
+							</li>
+						))}
+					</ol>
+				</section>
+			)}
+
+			{food.gallery.length > 0 && (
+				<section>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">Gallery</h2>
+					<div class="mt-5 grid gap-4 sm:grid-cols-2">
+						{food.gallery.map((image, index) => (
+							<img
+								src={mediaUrl(image) ?? ''}
+								alt={`${food.name} — image ${index + 1}`}
+								width="800"
+								height="600"
+								loading="lazy"
+								decoding="async"
+								class="aspect-[4/3] w-full rounded-2xl border border-line object-cover"
+							/>
+						))}
+					</div>
+				</section>
+			)}
+
+			{stripHtml(food.sourcesHtml) && (
+				<section>
+					<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+						Sources & further reading
+					</h2>
+					<div class="rich-text mt-4 max-w-2xl" set:html={food.sourcesHtml} />
+				</section>
+			)}
+		</div>
+
+		<aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+			{ingredients.length > 0 && (
+				<section class="rounded-3xl border border-line bg-paper-soft p-5">
+					<h2 class="font-display text-lg font-semibold text-ink">Ingredients</h2>
+					<ul class="mt-3 divide-y divide-line/70">
+						{ingredients.map((ingredient) => (
+							<li class="py-2.5 first:pt-1 last:pb-0">
+								<a
+									href={paths.ingredient(ingredient.slug)}
+									class="group flex items-baseline justify-between gap-3"
+								>
+									<span>
+										<span class="block text-sm font-medium text-ink group-hover:text-terracotta-dark">
+											{ingredient.name}
+										</span>
+										{ingredient.nameEnglish && (
+											<span class="block text-xs text-ink-faint">{ingredient.nameEnglish}</span>
+										)}
+									</span>
+									{ingredient.nameOdia && (
+										<span lang="or" class="font-odia shrink-0 text-sm text-ink-soft">
+											{ingredient.nameOdia}
+										</span>
+									)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
+			{districts.length > 0 && (
+				<section class="rounded-3xl border border-line bg-paper-soft p-5">
+					<h2 class="font-display text-lg font-semibold text-ink">Where it is from</h2>
+					<ul class="mt-3 flex flex-wrap gap-2">
+						{districts.map((district) => (
+							<li>
+								<a
+									href={paths.district(district.slug)}
+									class="inline-block rounded-full border border-line bg-paper px-3 py-1 text-sm text-ink-soft transition hover:border-terracotta hover:text-terracotta-dark"
+								>
+									{district.name}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
+			{festivals.length > 0 && (
+				<section class="rounded-3xl border border-line bg-paper-soft p-5">
+					<h2 class="font-display text-lg font-semibold text-ink">Festivals</h2>
+					<ul class="mt-3 space-y-2">
+						{festivals.map((festival) => (
+							<li>
+								<a
+									href={paths.festival(festival.slug)}
+									class="text-sm font-medium text-terracotta underline decoration-terracotta/30 underline-offset-4 transition hover:text-terracotta-dark"
+								>
+									{festival.name}
+								</a>
+								{festival.timing && (
+									<span class="block text-xs text-ink-faint">{festival.timing}</span>
+								)}
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
+			{food.aliases.length > 0 && (
+				<section class="rounded-3xl border border-line bg-paper-soft p-5">
+					<h2 class="font-display text-lg font-semibold text-ink">Names & spellings</h2>
+					<ul class="mt-3 space-y-3">
+						{food.aliases.map((alias) => (
+							<li>
+								<p class="text-sm font-medium text-ink">
+									{alias.name}
+									{alias.nameOdia && (
+										<span lang="or" class="font-odia ml-2 text-ink-soft">
+											{alias.nameOdia}
+										</span>
+									)}
+								</p>
+								<p class="mt-0.5 text-xs leading-relaxed text-ink-faint">
+									{[alias.region ? REGION_LABELS[alias.region] : null, alias.note]
+										.filter(Boolean)
+										.join(' · ')}
+								</p>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+		</aside>
+	</div>
+
+	{related.length > 0 && (
+		<section class="border-t border-line bg-paper-soft/60">
+			<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">
+						Related from the atlas
+					</h2>
+					<a
+						href={paths.foods()}
+						class="text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+					>
+						All foods →
+					</a>
+				</div>
+				<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{related.map((item) => (
+						<FoodCard
+							food={item}
+							districtNames={item.districtSlugs.map((slug) => districtNames.get(slug) ?? slug)}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+</BaseLayout>

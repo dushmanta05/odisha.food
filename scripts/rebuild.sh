@@ -14,6 +14,9 @@ if [[ -f .env ]]; then
 	set +a
 fi
 
+# Production builds must fail rather than silently deploy the committed content snapshot.
+export CMS_REQUIRE_LIVE=1
+
 pnpm --filter web build
 
 if [[ ! -f "$DIST/index.html" ]]; then

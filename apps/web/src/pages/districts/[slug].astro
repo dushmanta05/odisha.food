@@ -1,0 +1,214 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FoodCard from '../../components/FoodCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { festivalsForDistrict, foodsForDistrict, ingredientsForDistrict } from '../../lib/content';
+import { INGREDIENT_TYPE_LABELS, REGION_LABELS } from '../../lib/labels';
+import { mediaUrl } from '../../lib/media';
+import type { District } from '../../lib/normalize';
+import { articleSchema, breadcrumbSchema, metaDescription, stripHtml } from '../../lib/seo';
+import { absoluteUrl, paths } from '../../lib/urls';
+
+export async function getStaticPaths() {
+	const data = await getSiteData();
+	return data.districts.map((district) => ({
+		params: { slug: district.slug },
+		props: { district }
+	}));
+}
+
+interface Props {
+	district: District;
+}
+
+const { district } = Astro.props;
+const data = await getSiteData();
+const { districts } = data;
+const districtFoods = foodsForDistrict(data, district.slug);
+const districtIngredients = ingredientsForDistrict(data, district.slug);
+const districtFestivals = festivalsForDistrict(data, district.slug);
+const districtNames = new Map(districts.map((item) => [item.slug, item.name]));
+const siblings = districts.filter(
+	(item) => item.region === district.region && item.slug !== district.slug
+);
+const hero = mediaUrl(district.hero);
+const site = Astro.site ?? new URL('https://odisha.food');
+const regionLabel = REGION_LABELS[district.region];
+const introText = stripHtml(district.introHtml);
+
+const fallbackDescription = `Explore Odia foods, sweets, ingredients and festivals linked to ${district.name} district in ${regionLabel}.`;
+const description = metaDescription(introText, fallbackDescription);
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'Districts', path: paths.districts() },
+	{ name: district.name, path: paths.district(district.slug) }
+];
+const jsonLd = [
+	breadcrumbSchema(crumbs, site),
+	articleSchema({
+		headline: `${district.name} district`,
+		description,
+		path: paths.district(district.slug),
+		site,
+		image: hero ? absoluteUrl(hero, site) : null,
+		section: 'Districts',
+		about: `${district.name} district, Odisha`
+	})
+];
+---
+
+<BaseLayout
+	title={`${district.name} District — Foods, Ingredients & Festivals | Odisha Food`}
+	description={description}
+	image={hero ? absoluteUrl(hero, site) : null}
+	type="article"
+	jsonLd={jsonLd}
+>
+	<div
+		class="h-1.5 w-full"
+		style={`background-color: ${district.accent || '#a8452a'}`}
+		aria-hidden="true"
+	></div>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+			<Breadcrumbs items={crumbs} />
+			<p class="mt-6 text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+				{regionLabel}
+			</p>
+			<h1 class="font-display mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+				{district.name}
+			</h1>
+			{introText ? (
+				<div class="rich-text mt-5 max-w-2xl" set:html={district.introHtml} />
+			) : (
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
+					Foods, ingredients and festivals of {district.name} district, Odisha.
+				</p>
+			)}
+			{hero && (
+				<img
+					src={hero}
+					alt={`${district.name} district`}
+					width="1200"
+					height="800"
+					loading="eager"
+					decoding="async"
+					class="mt-8 aspect-[21/9] w-full rounded-3xl border border-line object-cover"
+				/>
+			)}
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-6xl space-y-16 px-5 py-14 sm:px-8">
+		<section>
+			<div class="flex flex-wrap items-end justify-between gap-3">
+				<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">Foods & sweets</h2>
+				<span class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
+					{districtFoods.length} {districtFoods.length === 1 ? 'entry' : 'entries'}
+				</span>
+			</div>
+			{districtFoods.length > 0 ? (
+				<div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{districtFoods.map((food) => (
+						<FoodCard
+							food={food}
+							districtNames={food.districtSlugs.map((slug) => districtNames.get(slug) ?? slug)}
+						/>
+					))}
+				</div>
+			) : (
+				<div class="mt-7">
+					<EmptyState
+						title={`Foods from ${district.name} are still being documented`}
+						body="Entries linked to this district will appear here as they are reviewed and published."
+					/>
+				</div>
+			)}
+		</section>
+
+		{districtIngredients.length > 0 && (
+			<section>
+				<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">
+					Ingredients & produce
+				</h2>
+				<ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{districtIngredients.map((ingredient) => (
+						<li>
+							<a
+								href={paths.ingredient(ingredient.slug)}
+								class="group block h-full rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+							>
+								<p class="text-[11px] font-semibold tracking-[0.16em] text-terracotta-dark uppercase">
+									{INGREDIENT_TYPE_LABELS[ingredient.type]}
+								</p>
+								<p class="font-display mt-2 text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
+									{ingredient.name}
+								</p>
+								{ingredient.nameOdia && (
+									<p lang="or" class="font-odia mt-1 text-base text-terracotta-dark">
+										{ingredient.nameOdia}
+									</p>
+								)}
+								{ingredient.nameEnglish && (
+									<p class="mt-1 text-sm text-ink-soft">{ingredient.nameEnglish}</p>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
+		{districtFestivals.length > 0 && (
+			<section>
+				<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">Festivals</h2>
+				<ul class="mt-7 grid gap-4 sm:grid-cols-2">
+					{districtFestivals.map((festival) => (
+						<li>
+							<a
+								href={paths.festival(festival.slug)}
+								class="group block h-full rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+							>
+								<div class="flex flex-wrap items-center gap-3">
+									<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
+										{festival.name}
+									</h3>
+									{festival.timing && (
+										<span class="rounded-full bg-paper-deep px-3 py-1 text-xs font-medium text-ink-soft">
+											{festival.timing}
+										</span>
+									)}
+								</div>
+								<p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">
+									{stripHtml(festival.descriptionHtml)}
+								</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
+		{siblings.length > 0 && (
+			<section class="border-t border-line pt-10">
+				<h2 class="font-display text-2xl font-semibold tracking-tight text-ink">
+					More in {regionLabel}
+				</h2>
+				<ul class="mt-5 flex flex-wrap gap-2">
+					{siblings.map((sibling) => (
+						<li>
+							<a
+								href={paths.district(sibling.slug)}
+								class="inline-block rounded-full border border-line bg-paper-soft px-3.5 py-1.5 text-sm text-ink-soft transition hover:border-terracotta hover:text-terracotta-dark"
+							>
+								{sibling.name}
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+	</div>
+</BaseLayout>

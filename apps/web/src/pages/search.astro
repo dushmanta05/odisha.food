@@ -1,0 +1,36 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Search from '../components/Search.svelte';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+import { paths } from '../lib/urls';
+
+const crumbs = [
+	{ name: 'Home', path: paths.home() },
+	{ name: 'Search', path: paths.search() }
+];
+---
+
+<BaseLayout
+	title="Search | Odisha Food"
+	description="Search Odia dishes, sweets, districts, ingredients and festivals across the Odisha Food atlas."
+	noindex
+	indexable={false}
+	jsonLd={[breadcrumbSchema(crumbs, Astro.site)]}
+>
+	<section class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+		<Breadcrumbs items={crumbs} />
+		<div class="mt-6">
+			<SectionHeading
+				as="h1"
+				eyebrow="Search the atlas"
+				title="What are you hungry for?"
+				intro="Try a dish, a district, an Odia name or an ingredient — searches look through every published page."
+			/>
+		</div>
+		<div class="mt-8">
+			<Search client:load pageMode placeholder="Try “chhena”, “Puri”, “pithas”, “mustard”…" />
+		</div>
+	</section>
+</BaseLayout>

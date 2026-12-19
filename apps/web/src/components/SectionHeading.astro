@@ -1,0 +1,25 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	intro?: string;
+	class?: string;
+	as?: 'h1' | 'h2';
+}
+const { eyebrow, title, intro, class: className = '', as: Heading = 'h2' } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', className]}>
+	{eyebrow && (
+		<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">{eyebrow}</p>
+	)}
+	<Heading
+		class:list={[
+			'font-display font-semibold tracking-tight text-ink text-balance',
+			Heading === 'h1' ? 'mt-2 text-4xl sm:text-5xl' : 'mt-2 text-3xl sm:text-4xl'
+		]}
+	>
+		{title}
+	</Heading>
+	{intro && <p class="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{intro}</p>}
+</div>

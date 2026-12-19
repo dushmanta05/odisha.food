@@ -1,0 +1,81 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { DEFAULT_DESCRIPTION, organizationSchema, serializeJsonLd, truncate } from '../lib/seo';
+import { absoluteUrl } from '../lib/urls';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string | null;
+	imageAlt?: string;
+	type?: 'website' | 'article';
+	jsonLd?: unknown[];
+	noindex?: boolean;
+	indexable?: boolean;
+}
+
+const {
+	title,
+	description = DEFAULT_DESCRIPTION,
+	image = null,
+	imageAlt = 'Odisha Food — a heritage atlas of Odia cuisine',
+	type = 'website',
+	jsonLd = [],
+	noindex = false,
+	indexable = true
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://odisha.food');
+const canonical = new URL(Astro.url.pathname, site).toString();
+const metaDescription = truncate(description);
+const imageUrl = absoluteUrl(image ?? '/og-default.png', site);
+const schemas = [organizationSchema(site), ...jsonLd];
+const mainAttrs = indexable ? { 'data-pagefind-body': '' } : { 'data-pagefind-ignore': 'all' };
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={metaDescription} />
+		<link rel="canonical" href={canonical} />
+		<meta name="theme-color" content="#f7f1e3" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{noindex && <meta name="robots" content="noindex, follow" />}
+
+		<meta property="og:site_name" content="Odisha Food" />
+		<meta property="og:locale" content="en_IN" />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={metaDescription} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="generator" content={Astro.generator} />
+
+		{schemas.map((schema) => (
+			<script type="application/ld+json" set:html={serializeJsonLd(schema)} is:inline />
+		))}
+	</head>
+	<body class="flex min-h-screen flex-col bg-paper text-ink">
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
+		>
+			Skip to content
+		</a>
+		<Header />
+		<main id="main" class="flex-1" {...mainAttrs}>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

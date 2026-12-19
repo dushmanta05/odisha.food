@@ -1,0 +1,122 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteData } from '../../lib/cms';
+import { INGREDIENT_TYPE_LABELS, INGREDIENT_TYPE_ORDER } from '../../lib/labels';
+import { breadcrumbSchema } from '../../lib/seo';
+import { absoluteUrl, paths } from '../../lib/urls';
+
+const data = await getSiteData();
+const { ingredients, districts } = data;
+const districtNames = new Map(districts.map((district) => [district.slug, district.name]));
+const groups = INGREDIENT_TYPE_ORDER.filter((type) =>
+	ingredients.some((ingredient) => ingredient.type === type)
+);
+const site = Astro.site ?? new URL('https://odisha.food');
+
+const itemListJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'Odisha ingredients and produce',
+	numberOfItems: ingredients.length,
+	itemListElement: ingredients.map((ingredient, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: ingredient.name,
+		url: absoluteUrl(paths.ingredient(ingredient.slug), site)
+	}))
+};
+---
+
+<BaseLayout
+	title="Ingredients & Local Produce of Odisha | Odisha Food"
+	description="The pantry behind Odia cooking: local names and Odia script for grains, vegetables, fruits, spices, dairy and seafood, with seasons and dishes they belong to."
+	jsonLd={[
+		breadcrumbSchema(
+			[
+				{ name: 'Home', path: paths.home() },
+				{ name: 'Ingredients', path: paths.ingredients() }
+			],
+			site
+		),
+		itemListJsonLd
+	]}
+>
+	<section class="border-b border-line bg-paper-soft/60">
+		<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+			<Breadcrumbs
+				items={[
+					{ name: 'Home', path: paths.home() },
+					{ name: 'Ingredients', path: paths.ingredients() }
+				]}
+			/>
+			<div class="mt-6">
+				<SectionHeading
+					as="h1"
+					eyebrow="From the market and forest"
+					title="Ingredients & produce"
+					intro="Odisha's kitchen starts with what the land gives — rice and millets, garden vegetables, coastal seafood, mustard, coconut and forest produce. Here they are with their Odia names."
+				/>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-6xl space-y-14 px-5 py-14 sm:px-8">
+		{groups.length === 0 ? (
+			<EmptyState
+				title="Ingredients are being catalogued"
+				body="Entries will appear here as they are reviewed and published."
+			/>
+		) : (
+			groups.map((type) => {
+				const items = ingredients.filter((ingredient) => ingredient.type === type);
+				return (
+					<section>
+						<div class="flex flex-wrap items-end justify-between gap-3">
+							<h2 class="font-display text-3xl font-semibold tracking-tight text-ink">
+								{INGREDIENT_TYPE_LABELS[type]}
+							</h2>
+							<span class="text-xs font-semibold tracking-wide text-ink-faint uppercase">
+								{items.length} {items.length === 1 ? 'entry' : 'entries'}
+							</span>
+						</div>
+						<ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+							{items.map((ingredient) => (
+								<li>
+									<a
+										href={paths.ingredient(ingredient.slug)}
+										class="group flex h-full flex-col rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+									>
+										<p class="font-display text-2xl leading-tight font-semibold text-ink group-hover:text-terracotta-dark">
+											{ingredient.name}
+										</p>
+										{ingredient.nameOdia && (
+											<p lang="or" class="font-odia mt-1 text-base text-terracotta-dark">
+												{ingredient.nameOdia}
+											</p>
+										)}
+										{ingredient.nameEnglish && (
+											<p class="mt-1 text-sm text-ink-soft">{ingredient.nameEnglish}</p>
+										)}
+										<div class="mt-auto space-y-1 pt-4 text-xs text-ink-faint">
+											{ingredient.season && <p>{ingredient.season}</p>}
+											{ingredient.districtSlugs.length > 0 && (
+												<p>
+													{ingredient.districtSlugs
+														.map((slug) => districtNames.get(slug) ?? slug)
+														.join(', ')}
+												</p>
+											)}
+										</div>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				);
+			})
+		)}
+	</div>
+</BaseLayout>
