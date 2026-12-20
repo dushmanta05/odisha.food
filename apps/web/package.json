@@ -7,7 +7,7 @@
 	},
 	"scripts": {
 		"dev": "astro dev",
-		"build": "astro build && pagefind --site dist && node ../../scripts/verify-dist.mjs",
+		"build": "astro build && node ../../scripts/postbuild-web.mjs",
 		"check": "astro check",
 		"test": "vitest run",
 		"preview": "astro preview",

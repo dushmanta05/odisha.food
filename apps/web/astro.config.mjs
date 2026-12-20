@@ -9,9 +9,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const env = loadEnv(process.env.NODE_ENV || 'development', ROOT, '');
 const cmsUrl = env.CMS_URL || 'http://127.0.0.1:5050';
 const apiProxy = { '/api': { target: cmsUrl, changeOrigin: true } };
+const launchHold = (process.env.PUBLIC_LAUNCH_HOLD ?? env.PUBLIC_LAUNCH_HOLD ?? '').trim() === '1';
 
 export default defineConfig({
 	output: 'static',
+	srcDir: launchHold ? './src-hold' : './src',
 	site: env.SITE_URL || 'https://odisha.food',
 	integrations: [svelte()],
 	vite: {

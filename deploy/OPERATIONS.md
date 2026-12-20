@@ -115,6 +115,7 @@ sudo systemctl enable --now odisha-food-rebuild.timer odisha-food-backup.timer o
 
 ## 6. Search Console, analytics, ads
 
+- **Coming-soon hold before launch:** set `PUBLIC_LAUNCH_HOLD=1` in `.env` and run `bash scripts/rebuild.sh` (or restart the rebuild timer). The build uses `apps/web/src-hold` and deploys only the coming-soon page, 404, sitemap (home only) and robots — no atlas routes or Pagefind index are generated. When the atlas is ready to launch, remove the variable / set `PUBLIC_LAUNCH_HOLD=0`, run `bash scripts/rebuild.sh`, refresh `pnpm cms:snapshot`, and submit the sitemap.
 - Add the site in Google Search Console and Bing Webmaster Tools, verify with the `PUBLIC_GOOGLE_SITE_VERIFICATION` / `PUBLIC_BING_SITE_VERIFICATION` env vars (rebuild required), and submit `https://odisha.food/sitemap.xml`.
 - Add a Cloudflare Web Analytics token to `PUBLIC_CF_BEACON_TOKEN` and rebuild. The beacon is cookieless and loads only when the env var is set.
 - Ad space is reserved: set `PUBLIC_ADS_ENABLED=1` and rebuild to show fixed-height placeholder slots (`AdSlot.astro`, `min-h-[100px]`/`120px`) that do not cause layout shift. Replace the placeholder content with the ad network tag before launch; keep the reserved heights.

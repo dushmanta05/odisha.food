@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'apps/web/dist');
 const SITE = (process.env.SITE_URL || 'https://odisha.food').replace(/\/+$/, '');
+const HOLD =
+	process.argv.includes('--hold') || (process.env.PUBLIC_LAUNCH_HOLD ?? '').trim() === '1';
 const errors = [];
 
 function fail(message) {
@@ -49,15 +51,17 @@ if (!fs.existsSync(DIST)) {
 	process.exit(1);
 }
 
-for (const required of [
+const requiredFiles = [
 	'index.html',
 	'404.html',
 	'sitemap.xml',
 	'robots.txt',
 	'og-default.png',
-	'favicon.svg',
-	'pagefind/pagefind.js'
-]) {
+	'favicon.svg'
+];
+if (!HOLD) requiredFiles.push('pagefind/pagefind.js');
+
+for (const required of requiredFiles) {
 	if (!fs.existsSync(path.join(DIST, required))) fail(`missing required build output: ${required}`);
 }
 
@@ -85,10 +89,12 @@ for (const file of htmlFiles) {
 		}
 	}
 	if (!/<meta property="og:title" content="[^"]+"/.test(html)) fail(`${route}: missing og:title`);
-	if (!/<meta property="og:image" content="https:\/\/[^"]+"/.test(html))
+	if (!/<meta property="og:image" content="https:\/\/[^"]+"/.test(html)) {
 		fail(`${route}: missing absolute og:image`);
-	if (!/<meta name="twitter:card" content="summary_large_image"/.test(html))
+	}
+	if (!/<meta name="twitter:card" content="summary_large_image"/.test(html)) {
 		fail(`${route}: missing twitter card`);
+	}
 
 	const jsonLdBlocks = [
 		...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
@@ -110,10 +116,10 @@ for (const file of htmlFiles) {
 	}
 	if (!schemaTypes.has('Organization')) fail(`${route}: missing Organization JSON-LD`);
 	if (route === '/' && !schemaTypes.has('WebSite')) fail(`/: missing WebSite JSON-LD`);
-	if (/^\/foods\/[^/]+\/$/.test(route) && !schemaTypes.has('Recipe')) {
+	if (!HOLD && /^\/foods\/[^/]+\/$/.test(route) && !schemaTypes.has('Recipe')) {
 		fail(`${route}: food page missing Recipe JSON-LD`);
 	}
-	if (route !== '/' && !is404 && !schemaTypes.has('BreadcrumbList')) {
+	if (!HOLD && route !== '/' && !is404 && !schemaTypes.has('BreadcrumbList')) {
 		fail(`${route}: missing BreadcrumbList JSON-LD`);
 	}
 
@@ -125,12 +131,13 @@ for (const file of htmlFiles) {
 	}
 }
 
+let sitemapLocs = [];
 const sitemapPath = path.join(DIST, 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
 	const sitemap = fs.readFileSync(sitemapPath, 'utf8');
-	const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-	if (locs.length === 0) fail('sitemap.xml has no URLs');
-	for (const loc of locs) {
+	sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+	if (sitemapLocs.length === 0) fail('sitemap.xml has no URLs');
+	for (const loc of sitemapLocs) {
 		if (!loc.startsWith(`${SITE}/`)) {
 			fail(`sitemap URL uses wrong origin: ${loc}`);
 			continue;
@@ -138,9 +145,9 @@ if (fs.existsSync(sitemapPath)) {
 		const route = loc.slice(SITE.length);
 		if (!existsForRoute(route)) fail(`sitemap URL missing build output: ${loc}`);
 	}
-	if (locs.some((loc) => loc.includes('/search'))) fail('sitemap must not include /search/');
-	if (locs.some((loc) => loc.includes('/404'))) fail('sitemap must not include 404');
-	if (!locs.includes(`${SITE}/`)) fail('sitemap missing home URL');
+	if (sitemapLocs.some((loc) => loc.includes('/search'))) fail('sitemap must not include /search/');
+	if (sitemapLocs.some((loc) => loc.includes('/404'))) fail('sitemap must not include 404');
+	if (!sitemapLocs.includes(`${SITE}/`)) fail('sitemap missing home URL');
 }
 
 const robotsPath = path.join(DIST, 'robots.txt');
@@ -149,11 +156,27 @@ if (fs.existsSync(robotsPath)) {
 	if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt missing Sitemap line');
 }
 
-const pagefindFiles = fs.existsSync(path.join(DIST, 'pagefind'))
-	? fs.readdirSync(path.join(DIST, 'pagefind'))
-	: [];
-if (!pagefindFiles.some((name) => name.startsWith('pagefind-entry'))) {
-	fail('pagefind index entry file missing');
+if (HOLD) {
+	if (sitemapLocs.length !== 1 || sitemapLocs[0] !== `${SITE}/`) {
+		fail('hold sitemap must contain only the home URL');
+	}
+	for (const forbidden of ['foods', 'districts', 'ingredients', 'festivals', 'pagefind']) {
+		if (fs.existsSync(path.join(DIST, forbidden))) {
+			fail(`hold build must not contain ${forbidden}/ output`);
+		}
+	}
+	const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+	if (!home.includes('dushmanta05')) fail('hold home is missing the Instagram handle');
+	if (!home.includes('dush.in')) fail('hold home is missing the builder website');
+	if (htmlFiles.length > 2)
+		fail(`hold build should only produce home + 404, found ${htmlFiles.length} HTML files`);
+} else {
+	const pagefindFiles = fs.existsSync(path.join(DIST, 'pagefind'))
+		? fs.readdirSync(path.join(DIST, 'pagefind'))
+		: [];
+	if (!pagefindFiles.some((name) => name.startsWith('pagefind-entry'))) {
+		fail('pagefind index entry file missing');
+	}
 }
 
 if (errors.length > 0) {
@@ -164,5 +187,7 @@ if (errors.length > 0) {
 }
 
 console.log(
-	`Dist verified: ${htmlFiles.length} HTML pages, ${jsonLdCount} JSON-LD blocks, ${linkedChecks} internal links, Pagefind index present.`
+	HOLD
+		? `Hold dist verified: coming-soon page, 404, sitemap and robots present; no atlas routes generated.`
+		: `Dist verified: ${htmlFiles.length} HTML pages, ${jsonLdCount} JSON-LD blocks, ${linkedChecks} internal links, Pagefind index present.`
 );

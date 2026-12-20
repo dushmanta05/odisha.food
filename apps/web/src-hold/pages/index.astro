@@ -1,0 +1,123 @@
+---
+import IkatDivider from '../../src/components/IkatDivider.astro';
+import MotifWheel from '../../src/components/MotifWheel.astro';
+import { AUTHOR, AUTHOR_EMAIL_URL } from '../../src/lib/site';
+import HoldLayout from '../layouts/HoldLayout.astro';
+
+const site = Astro.site ?? new URL('https://odisha.food');
+const description =
+	'A living atlas of Odia cuisine is on its way — dishes, sweets, Odia and local names, ingredients, districts, festivals and preparation. Built by Dushmanta. Follow @dushmanta05 on Instagram for updates.';
+const websiteJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Odisha Food',
+	url: site.toString(),
+	description:
+		'A living atlas of Odia cuisine: dishes, sweets, local names, ingredients, districts and festivals.',
+	inLanguage: 'en'
+};
+const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Festival foods'];
+---
+
+<HoldLayout
+	title="Odisha Food — Coming Soon | A heritage atlas of Odia cuisine"
+	description={description}
+	jsonLd={[websiteJsonLd]}
+>
+	<section class="relative overflow-hidden">
+		<div
+			class="pointer-events-none absolute -top-24 -right-24 size-[420px] text-ochre/12 sm:size-[520px]"
+			aria-hidden="true"
+		>
+			<MotifWheel class="size-full" />
+		</div>
+		<div
+			class="pointer-events-none absolute -bottom-32 -left-28 size-[360px] text-terracotta/10"
+			aria-hidden="true"
+		>
+			<MotifWheel class="size-full" />
+		</div>
+
+		<div class="relative mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 sm:py-24">
+			<div class="mx-auto flex size-24 items-center justify-center rounded-full bg-terracotta text-cream">
+				<MotifWheel class="size-[4.5rem]" />
+			</div>
+			<p class="mt-8 text-xs font-semibold tracking-[0.22em] text-terracotta uppercase">
+				Coming soon · A heritage atlas of Odia cuisine
+			</p>
+			<h1 class="font-display mt-4 text-5xl leading-[1.05] font-semibold tracking-tight text-balance text-ink sm:text-6xl">
+				Odisha Food is on its way.
+			</h1>
+			<p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
+				A living atlas of Odia dishes and sweets — their stories, Odia and local names, ingredients,
+				districts, festivals and step-by-step preparations — gathered in one place.
+			</p>
+
+			<div class="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+				{teasers.map((teaser) => (
+					<p class="panel px-4 py-3 text-sm font-medium text-ink">{teaser}</p>
+				))}
+			</div>
+
+			<div class="mt-10 flex flex-wrap justify-center gap-3">
+				<a
+					href={AUTHOR.instagramUrl}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
+				>
+					Follow on Instagram · @{AUTHOR.instagramHandle}
+				</a>
+				<a
+					href={AUTHOR_EMAIL_URL}
+					class="inline-flex items-center gap-2 rounded-full border border-line bg-paper-soft px-6 py-3 text-sm font-semibold text-ink transition hover:border-terracotta hover:text-terracotta-dark"
+				>
+					Say hello
+				</a>
+			</div>
+			<p class="mt-5 text-xs text-ink-faint">Launching soon at odisha.food</p>
+		</div>
+	</section>
+
+	<IkatDivider class="mx-auto h-3 w-56 text-terracotta/35" />
+
+	<section class="mx-auto max-w-xl px-5 pt-10 pb-20 sm:px-8">
+		<div class="panel p-6 sm:p-8">
+			<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Built by</p>
+			<h2 class="font-display mt-2 text-2xl font-semibold text-ink">{AUTHOR.name}</h2>
+			<p class="mt-2 text-sm leading-relaxed text-ink-soft">
+				Odisha Food is being built and edited by {AUTHOR.name} — documenting Odia food heritage one
+				dish at a time.
+			</p>
+			<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+				<li>
+					<a
+						href={AUTHOR.website}
+						rel="noopener"
+						class="text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
+					>
+						dush.in ↗
+					</a>
+				</li>
+				<li>
+					<a
+						href={AUTHOR.instagramUrl}
+						target="_blank"
+						rel="noopener"
+						class="text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
+					>
+						Instagram @{AUTHOR.instagramHandle} ↗
+					</a>
+				</li>
+				<li>
+					<a
+						href={AUTHOR_EMAIL_URL}
+						class="break-all text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
+					>
+						{AUTHOR.email}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+</HoldLayout>

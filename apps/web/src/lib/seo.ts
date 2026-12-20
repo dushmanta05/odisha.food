@@ -67,7 +67,7 @@ export function organizationSchema(site: URL | string | undefined) {
 			name: AUTHOR.name,
 			url: AUTHOR.website
 		},
-		sameAs: [AUTHOR.website]
+		sameAs: [AUTHOR.website, AUTHOR.instagramUrl]
 	};
 }
 

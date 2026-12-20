@@ -1,0 +1,106 @@
+---
+import MotifWheel from '../../src/components/MotifWheel.astro';
+import { organizationSchema, serializeJsonLd, truncate } from '../../src/lib/seo';
+import { AUTHOR, AUTHOR_EMAIL_URL } from '../../src/lib/site';
+import '../../src/styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	jsonLd?: unknown[];
+}
+
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const site = Astro.site ?? new URL('https://odisha.food');
+const canonical = new URL(Astro.url.pathname, site).toString();
+const metaDescription = truncate(description);
+const imageUrl = new URL('/og-default.png', site).toString();
+const schemas = [organizationSchema(site), ...jsonLd];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={metaDescription} />
+		<link rel="canonical" href={canonical} />
+		<meta name="theme-color" content="#f7f1e3" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{noindex && <meta name="robots" content="noindex, follow" />}
+
+		<meta property="og:site_name" content="Odisha Food" />
+		<meta property="og:locale" content="en_IN" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content="Odisha Food — a heritage atlas of Odia cuisine" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={metaDescription} />
+		<meta name="twitter:image" content={imageUrl} />
+
+		{schemas.map((schema) => (
+			<script type="application/ld+json" set:html={serializeJsonLd(schema)} is:inline />
+		))}
+	</head>
+	<body class="flex min-h-screen flex-col bg-paper text-ink">
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
+		>
+			Skip to content
+		</a>
+		<header class="border-b border-line/80">
+			<div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+				<a href="/" class="flex items-center gap-3" aria-label="Odisha Food home">
+					<span class="flex size-9 items-center justify-center rounded-full bg-terracotta text-cream">
+						<MotifWheel class="size-7" />
+					</span>
+					<span class="font-display text-xl font-semibold tracking-tight text-ink">
+						Odisha Food
+					</span>
+				</a>
+				<a
+					href={AUTHOR.instagramUrl}
+					target="_blank"
+					rel="noopener"
+					class="text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-dark"
+				>
+					@{AUTHOR.instagramHandle} ↗
+				</a>
+			</div>
+		</header>
+
+		<main id="main" class="flex-1">
+			<slot />
+		</main>
+
+		<footer class="border-t border-line">
+			<div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-5 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
+				<p>
+					© {year} Odisha Food · Built by
+					<a href={AUTHOR.website} rel="noopener" class="text-ink-soft hover:text-terracotta-dark">
+						{AUTHOR.name}
+					</a>
+					·
+					<a href={AUTHOR.website} rel="noopener" class="text-ink-soft hover:text-terracotta-dark">
+						dush.in
+					</a>
+					·
+					<a href={AUTHOR_EMAIL_URL} class="text-ink-soft hover:text-terracotta-dark">
+						{AUTHOR.email}
+					</a>
+				</p>
+				<p class="font-odia" lang="or">
+					ଓଡ଼ିଶାର ରନ୍ଧନ ପରମ୍ପରା
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
