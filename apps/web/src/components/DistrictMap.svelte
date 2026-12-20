@@ -1,11 +1,11 @@
 <script lang="ts">
+	import geoData from '../data/odisha-districts-geo.json';
+
 	interface DistrictPoint {
 		slug: string;
 		name: string;
 		region: string;
 		accent: string;
-		lat: number | null;
-		lng: number | null;
 	}
 
 	interface Props {
@@ -14,12 +14,10 @@
 
 	let { districts }: Props = $props();
 
-	interface Plotted extends DistrictPoint {
-		lat: number;
-		lng: number;
-		x: number;
-		y: number;
-	}
+	const geo = geoData as {
+		viewBox: string;
+		districts: Record<string, { path: string; cx: number; cy: number }>;
+	};
 
 	const REGION_LABELS: Record<string, string> = {
 		coastal: 'Coastal Odisha',
@@ -37,109 +35,39 @@
 		{ key: 'western', label: 'Western', color: '#9a4a3a' }
 	];
 
-	const WIDTH = 560;
-	const HEIGHT = 560;
-	const PAD = 44;
-	const LNG_MIN = 81.3;
-	const LNG_MAX = 87.65;
-	const LAT_MIN = 17.55;
-	const LAT_MAX = 22.6;
-
-	function project(lat: number, lng: number) {
-		return {
-			x: PAD + ((lng - LNG_MIN) / (LNG_MAX - LNG_MIN)) * (WIDTH - 2 * PAD),
-			y: PAD + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * (HEIGHT - 2 * PAD)
-		};
-	}
-
-	const outlineCoords: Array<[number, number]> = [
-		[83.2, 21.9],
-		[83.7, 22.22],
-		[84.45, 22.25],
-		[85.2, 22.05],
-		[85.75, 21.95],
-		[86.35, 22.38],
-		[86.95, 22.05],
-		[87.08, 21.55],
-		[86.7, 21.1],
-		[86.92, 20.75],
-		[86.55, 20.45],
-		[86.95, 20.25],
-		[86.55, 19.95],
-		[86.2, 19.92],
-		[85.85, 19.62],
-		[85.55, 19.52],
-		[85.1, 19.22],
-		[84.9, 18.92],
-		[84.45, 18.88],
-		[84.1, 18.5],
-		[83.55, 18.3],
-		[83.05, 18.12],
-		[82.55, 17.78],
-		[82.05, 17.7],
-		[81.68, 18.0],
-		[81.55, 18.45],
-		[81.82, 18.85],
-		[81.8, 19.35],
-		[82.05, 19.8],
-		[82.28, 20.25],
-		[82.4, 20.7],
-		[82.58, 21.1],
-		[82.9, 21.45],
-		[83.05, 21.8]
-	];
-
-	const outline = outlineCoords
-		.map(([lng, lat]) => {
-			const point = project(lat, lng);
-			return `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
-		})
-		.join(' ');
-
-	const points: Plotted[] = $derived.by(() =>
+	const mapped = $derived(
 		districts
-			.filter(
-				(district): district is DistrictPoint & { lat: number; lng: number } =>
-					typeof district.lat === 'number' && typeof district.lng === 'number'
-			)
-			.map((district) => {
-				const position = project(district.lat, district.lng);
-				return { ...district, ...position };
-			})
-			.sort((a, b) => a.x - b.x)
+			.filter((district) => Boolean(geo.districts[district.slug]))
+			.map((district) => ({ ...district, shape: geo.districts[district.slug] }))
 	);
 
-	let active = $state<Plotted | null>(null);
+	let active = $state<(typeof mapped)[number] | null>(null);
+
 	const activeRegion = $derived(active ? (REGION_LABELS[active.region] ?? active.region) : '');
+	const activeShape = $derived(active ? geo.districts[active.slug] : null);
 
 	function clearActive(slug: string) {
 		if (active?.slug === slug) active = null;
 	}
 </script>
 
-<div class="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-	<div class="rounded-3xl border border-line bg-paper-soft p-4 sm:p-6">
+<div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+	<div class="relative overflow-hidden rounded-3xl border border-line bg-[#f1e7d4] p-2 sm:p-4">
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
-			viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-			class="h-auto w-full"
+			viewBox={geo.viewBox}
+			class="relative h-auto w-full drop-shadow-[0_12px_20px_rgba(42,33,25,0.14)]"
 			role="group"
-			aria-label="Stylised map of Odisha districts"
+			aria-label="District map of Odisha"
 		>
 			<defs>
-				<pattern id="map-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-					<circle cx="2" cy="2" r="1" fill="#d8c8ab" opacity="0.55"></circle>
+				<pattern id="map-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+					<circle cx="2" cy="2" r="1" fill="#c9b796" opacity="0.55"></circle>
 				</pattern>
 			</defs>
-			<polygon
-				points={outline}
-				fill="#efe4cf"
-				stroke="#c9b796"
-				stroke-width="2"
-				stroke-linejoin="round"
-			></polygon>
-			<polygon points={outline} fill="url(#map-dots)" pointer-events="none"></polygon>
-			{#each points as district (district.slug)}
+			<rect width="720" height="600" fill="url(#map-dots)"></rect>
+			{#each mapped as district (district.slug)}
+				{@const shape = district.shape}
 				<a
 					href={`/districts/${district.slug}/`}
 					aria-label={`${district.name} district`}
@@ -149,28 +77,29 @@
 					onblur={() => clearActive(district.slug)}
 				>
 					<title>{district.name} district</title>
-					<circle cx={district.x} cy={district.y} r="15" fill="transparent"></circle>
-					<circle
-						cx={district.x}
-						cy={district.y}
-						r={active?.slug === district.slug ? 9 : 7}
-						fill={district.accent}
-						stroke="#fbf8f0"
-						stroke-width="2.5"
-					></circle>
+					<path
+						d={shape.path}
+						fill={district.accent || '#b85c38'}
+						fill-opacity={active?.slug === district.slug ? 0.9 : 0.34}
+						stroke={active?.slug === district.slug ? '#2a2119' : '#fbf8f0'}
+						stroke-width={active?.slug === district.slug ? 2.2 : 1.3}
+						stroke-linejoin="round"
+						class="transition-[fill-opacity,stroke,stroke-width] duration-200"
+					></path>
 				</a>
 			{/each}
-			{#if active}
+			{#if active && activeShape}
 				<g pointer-events="none">
 					<text
-						x={active.x + (active.x > WIDTH - 150 ? -14 : 14)}
-						y={active.y + 4}
-						text-anchor={active.x > WIDTH - 150 ? 'end' : 'start'}
+						x={Math.min(Math.max(activeShape.cx, 58), 662)}
+						y={Math.min(Math.max(activeShape.cy + 4, 34), 566)}
+						text-anchor="middle"
 						font-size="13"
 						font-weight="700"
 						fill="#2a2119"
 						stroke="#fbf8f0"
-						stroke-width="3"
+						stroke-width="4"
+						stroke-linejoin="round"
 						paint-order="stroke"
 					>
 						{active.name}
@@ -178,8 +107,17 @@
 				</g>
 			{/if}
 		</svg>
-		<p class="mt-2 text-center text-xs text-ink-faint">
-			Stylised district map — hover or focus a marker, select it to open the district.
+		<p class="relative mt-1 px-2 pb-1 text-center text-[11px] leading-relaxed text-ink-faint">
+			Hover, focus or tap a district to preview it — select to open. Boundaries:
+			<a
+				href="https://datameet.org/maps/"
+				target="_blank"
+				rel="noopener"
+				class="underline decoration-line underline-offset-2 transition-colors hover:text-terracotta"
+			>
+				DataMeet Maps
+			</a>
+			(Census 2011), CC BY 2.5 IN, simplified.
 		</p>
 	</div>
 
@@ -199,8 +137,8 @@
 			{:else}
 				<p class="font-display text-2xl font-semibold text-ink">Explore by district</p>
 				<p class="mt-2 text-sm leading-relaxed text-ink-soft">
-					Hover or focus a marker to preview a district, then select it to explore its foods,
-					ingredients and festivals.
+					Odisha's 30 districts, from the coast to the KBK belt. Hover, focus or tap a district on
+					the map to preview it, then select it to explore its foods, ingredients and festivals.
 				</p>
 			{/if}
 		</div>

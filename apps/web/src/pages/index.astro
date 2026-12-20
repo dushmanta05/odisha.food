@@ -38,9 +38,7 @@ const mapDistricts = districts.map((district) => ({
 	slug: district.slug,
 	name: district.name,
 	region: district.region,
-	accent: district.accent,
-	lat: district.lat,
-	lng: district.lng
+	accent: district.accent
 }));
 const site = Astro.site ?? new URL('https://odisha.food');
 const websiteJsonLd = {
@@ -221,10 +219,7 @@ const websiteJsonLd = {
 					{categories.map((category) => {
 						const count = foods.filter((food) => food.category === category).length;
 						return (
-							<a
-								href={paths.categoryAnchor(category)}
-								class="group rounded-3xl border border-line bg-paper p-6 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
-							>
+							<a href={paths.categoryAnchor(category)} class="card-category group block p-5">
 								<div class="flex items-center justify-between gap-4">
 									<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">
 										{CATEGORY_LABELS[category]}
@@ -263,7 +258,7 @@ const websiteJsonLd = {
 				{festivals.map((festival) => (
 					<a
 						href={paths.festival(festival.slug)}
-						class="group rounded-3xl border border-line bg-paper-soft p-6 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+						class="card-festival group flex h-full flex-col p-6"
 					>
 						<div class="flex flex-wrap items-center gap-3">
 							<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">

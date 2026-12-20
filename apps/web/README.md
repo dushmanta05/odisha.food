@@ -45,6 +45,7 @@ Pagefind indexes `<main data-pagefind-body>` at build time (search and 404 are e
 
 ## Notes
 
+- District map geometry lives in `src/data/odisha-districts-geo.json`: 30 district boundaries derived from [DataMeet Maps](https://datameet.org/maps/) Census 2011 district shapefile (CC BY 2.5 IN), filtered to Odisha, simplified with mapshaper and projected into a 720×600 viewBox. Attribution is shown under the map.
 - Remote image dimensions come from the media manifest when R2 sync has run; without a manifest entry, cards use fixed `aspect-[3/2]` frames and lazy loading to limit layout shift.
 - Seeded cover images are illustrative cards, not photographs.
 - `svelte.config.js` needs `vitePreprocess({ script: true })` so TypeScript is stripped from `<script lang="ts">` before Vite's import analysis.
