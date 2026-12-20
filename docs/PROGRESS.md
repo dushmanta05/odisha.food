@@ -39,3 +39,4 @@ Track phase status here. Update after each verified phase or sub-task. See `docs
 
 - Added `/about/` and `/contact/` pages, footer credit and `Person`/`AboutPage`/`ContactPage`/Organization `founder` JSON-LD for Dushmanta (dush.in, dushbehera05@gmail.com). Both pages are in the sitemap.
 - Seed forms (public contributions) are still Phase 4; the contact page currently uses `mailto:` only.
+- UI polish: refined chakra icon (`MotifWheel.astro`, `favicon.svg`, `og-default.png`), 8-petal design across header/footer/404/map fallback; header brand is now just “Odisha Food”; mobile hamburger menu (`MobileMenu.svelte`); varied card treatments (`.card-food`, `.card-district`, `.card-ingredient`, `.card-festival`, `.card-category`, `.panel`, `.step-card` in `global.css`); district map now uses real district boundaries from DataMeet Maps Census 2011 (CC BY 2.5 IN, attribution shown under map) in `src/data/odisha-districts-geo.json`.

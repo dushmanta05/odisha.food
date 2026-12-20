@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-19T13:52:58.257Z",
+	"generatedAt": "2026-12-20T18:04:09.816Z",
 	"collections": {
 		"districts": [
 			{
@@ -378,7 +378,7 @@
 				"updated": "2026-12-19 13:52:57.125Z"
 			},
 			{
-				"accent": "#b85c38",
+				"accent": "#b85c39",
 				"collectionId": "pbc_214498884",
 				"collectionName": "districts",
 				"created": "2026-12-19 13:52:57.130Z",
@@ -390,7 +390,7 @@
 				"name": "Puri",
 				"region": "coastal",
 				"slug": "puri",
-				"updated": "2026-12-19 13:52:57.130Z"
+				"updated": "2026-12-19 14:28:26.531Z"
 			},
 			{
 				"accent": "#3f5a78",
@@ -690,7 +690,7 @@
 				"category": "main",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "besara_iqtv7j2jnz.png",
+				"cover": "besara_0voxqskn6i.png",
 				"created": "2026-12-19 13:52:57.595Z",
 				"credit": "",
 				"description": "<p>Besara is named for its base of ground mustard seeds. Vegetables, greens or even fish are simmered in a mustard paste with turmeric, chili and a little tamarind or tomato for tang, giving a sharp, aromatic gravy.</p>",
@@ -707,13 +707,13 @@
 				"slug": "besara",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.063Z"
+				"updated": "2026-12-20 18:04:09.632Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "chhena_gaja_gas7spjq65.png",
+				"cover": "chhena_gaja_3lek9o78n0.png",
 				"created": "2026-12-19 13:52:57.391Z",
 				"credit": "",
 				"description": "<p>Chhena gaja is made from chhena kneaded with a little flour or semolina, flattened into thick squares or rounds, fried and then soaked in sugar syrup. The result is a soft, syrup-filled centre with a lightly crisp edge.</p>",
@@ -730,13 +730,13 @@
 				"slug": "chhena-gaja",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.036Z"
+				"updated": "2026-12-20 18:04:09.539Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "chhena_jhili_mfpw9q7ls8.png",
+				"cover": "chhena_jhili_6l7fmmvhs6.png",
 				"created": "2026-12-19 13:52:57.353Z",
 				"credit": "",
 				"description": "<p>Chhena jhili is a sweet from Nimapada in Puri district. Fresh chhena is mixed with a little semolina, shaped into small balls, fried until golden and then soaked in sugar syrup until the syrup reaches the centre.</p>",
@@ -753,13 +753,13 @@
 				"slug": "chhena-jhili",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.031Z"
+				"updated": "2026-12-20 18:04:09.522Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "chhena_poda_dyeslrw207.png",
+				"cover": "chhena_poda_kythrhegf0.png",
 				"created": "2026-12-19 13:52:57.221Z",
 				"credit": "",
 				"description": "<p>Chhena poda is a baked dessert made from fresh chhena (cottage cheese) mixed with sugar, cashews and cardamom. It is packed into a mould and slow-cooked over embers or in an oven until the top caramelises to a dark brown crust while the centre stays soft and moist.</p>",
@@ -776,13 +776,13 @@
 				"slug": "chhena-poda",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.013Z"
+				"updated": "2026-12-20 18:04:09.463Z"
 			},
 			{
 				"category": "main",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "chungdi_malai_vcu5c7kovc.png",
+				"cover": "chungdi_malai_oyiu31b3lx.png",
 				"created": "2026-12-19 13:52:57.624Z",
 				"credit": "",
 				"description": "<p>Chungdi malai is a coastal Odia curry of prawns gently cooked in thick coconut milk with onion, ginger, garlic and mild spices. The gravy is creamy and faintly sweet, with the prawns adding their own savoury depth.</p>",
@@ -799,13 +799,13 @@
 				"slug": "chungdi-malai",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.067Z"
+				"updated": "2026-12-20 18:04:09.644Z"
 			},
 			{
 				"category": "snack",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "dahi_bara_aloo_dum_dmtzw8bzwo.png",
+				"cover": "dahi_bara_aloo_dum_2u7y8d1tg5.png",
 				"created": "2026-12-19 13:52:57.426Z",
 				"credit": "",
 				"description": "<p>Dahi bara aloo dum pairs lentil fritters soaked in spiced yogurt with a small serving of sour, spicy aloo dum. The cool yogurt and the hot potato curry are eaten together, usually as an evening snack or breakfast.</p>",
@@ -822,13 +822,13 @@
 				"slug": "dahi-bara-aloo-dum",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.041Z"
+				"updated": "2026-12-20 18:04:09.561Z"
 			},
 			{
 				"category": "dal",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "dalma_uzlibwo8ic.png",
+				"cover": "dalma_113iiz5uod.png",
 				"created": "2026-12-19 13:52:57.468Z",
 				"credit": "",
 				"description": "<p>Dalma is a simple, comforting dish of lentils cooked with vegetables such as pumpkin, raw banana, papaya and beans. It is lightly spiced and typically finished with a tempering of mustard seeds, dried chili and sometimes grated coconut or ginger.</p>",
@@ -845,13 +845,13 @@
 				"slug": "dalma",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.046Z"
+				"updated": "2026-12-20 18:04:09.579Z"
 			},
 			{
 				"category": "rice",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "kanika_nglevq7bi7.png",
+				"cover": "kanika_9rnkktuf8a.png",
 				"created": "2026-12-19 13:52:57.540Z",
 				"credit": "",
 				"description": "<p>Kanika is a sweet pulao-style rice dish made with fragrant rice, ghee, sugar or jaggery, cashews, raisins and cardamom. Each grain is coated in ghee and the rice is cooked until fluffy and lightly sweet.</p>",
@@ -868,13 +868,13 @@
 				"slug": "kanika",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.055Z"
+				"updated": "2026-12-20 18:04:09.608Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "khaja_3gmro54o5s.png",
+				"cover": "khaja_6dcwh2fdn5.png",
 				"created": "2026-12-19 13:52:57.288Z",
 				"credit": "",
 				"description": "<p>Khaja is made from a simple flour dough rolled thin, folded into layers with ghee and fried until brittle and golden. The fried layers are then dipped in a light sugar syrup, giving a crisp bite that gives way to a syrupy centre.</p>",
@@ -891,13 +891,13 @@
 				"slug": "khaja",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.022Z"
+				"updated": "2026-12-20 18:04:09.492Z"
 			},
 			{
 				"category": "festive",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "manda_pitha_tm4jtpspsf.png",
+				"cover": "manda_pitha_ails5u7hmz.png",
 				"created": "2026-12-19 13:52:57.692Z",
 				"credit": "",
 				"description": "<p>Manda pitha is made from a soft dough of rice flour, shaped into small dumplings around a filling of grated coconut and jaggery, and then steamed until glossy and tender.</p>",
@@ -914,13 +914,13 @@
 				"slug": "manda-pitha",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.074Z"
+				"updated": "2026-12-20 18:04:09.671Z"
 			},
 			{
 				"category": "rice",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "pakhala_bhata_86r6ftg0l6.png",
+				"cover": "pakhala_bhata_90t2omitq8.png",
 				"created": "2026-12-19 13:52:57.496Z",
 				"credit": "",
 				"description": "<p>Pakhala bhata is rice left to soak in water, often with a little previous day's starchy water (torani), so it becomes mildly fermented and cooling. It is eaten with accompaniments such as fried potato, brinjal, greens, and sometimes ambula or curd.</p>",
@@ -937,13 +937,13 @@
 				"slug": "pakhala-bhata",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.051Z"
+				"updated": "2026-12-20 18:04:09.592Z"
 			},
 			{
 				"category": "festive",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "poda_pitha_4yslrg4gl8.png",
+				"cover": "poda_pitha_13hc0j4o4k.png",
 				"created": "2026-12-19 13:52:57.659Z",
 				"credit": "",
 				"description": "<p>Poda pitha is a thick, wholesome cake made from a batter of soaked rice and urad dal, sweetened with jaggery or sugar and studded with coconut and cashews. Traditionally it is wrapped in banana leaf or sal leaf and slow-cooked over embers or in an oven until the outside is dark and caramelised.</p>",
@@ -960,13 +960,13 @@
 				"slug": "poda-pitha",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.071Z"
+				"updated": "2026-12-20 18:04:09.658Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "rasabali_oirgb1jx9t.png",
+				"cover": "rasabali_850evw0nj3.png",
 				"created": "2026-12-19 13:52:57.259Z",
 				"credit": "",
 				"description": "<p>Rasabali is a sweet of flattened chhena patties, deep-fried until golden and then soaked in rabidi — milk reduced slowly with sugar and flavoured with cardamom. The sweets are served drenched in the thick, creamy syrup.</p>",
@@ -983,13 +983,13 @@
 				"slug": "rasabali",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.017Z"
+				"updated": "2026-12-20 18:04:09.479Z"
 			},
 			{
 				"category": "sweet",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "rasagola_r57vfozx2m.png",
+				"cover": "rasagola_ifvipow2yv.png",
 				"created": "2026-12-19 13:52:57.319Z",
 				"credit": "",
 				"description": "<p>Odisha rasagola is made by kneading fresh chhena into smooth balls and cooking them in lightly simmering sugar syrup until they turn spongy and absorb the sweetness. The Odia rasagola is known for its soft, pale look and light syrup.</p>",
@@ -1006,13 +1006,13 @@
 				"slug": "rasagola",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.027Z"
+				"updated": "2026-12-20 18:04:09.508Z"
 			},
 			{
 				"category": "main",
 				"collectionId": "pbc_4081397366",
 				"collectionName": "foods",
-				"cover": "santula_btzlyyxvfh.png",
+				"cover": "santula_7gzukh4pde.png",
 				"created": "2026-12-19 13:52:57.568Z",
 				"credit": "",
 				"description": "<p>Santula is a mild vegetable dish in which vegetables such as pumpkin, papaya, brinjal, tomato and beans are boiled or steamed, then lightly tempered with mustard seeds, garlic or chili. It is low on spice and lets the vegetables speak for themselves.</p>",
@@ -1029,7 +1029,7 @@
 				"slug": "santula",
 				"sources": "",
 				"status": "published",
-				"updated": "2026-12-19 13:52:58.059Z"
+				"updated": "2026-12-20 18:04:09.620Z"
 			}
 		],
 		"aliases": [

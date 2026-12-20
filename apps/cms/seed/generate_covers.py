@@ -65,21 +65,56 @@ def fit_title(draw: ImageDraw.ImageDraw, text: str, max_width: int, start: int, 
 
 
 def draw_wheel(draw: ImageDraw.ImageDraw, cx: int, cy: int, tint, line) -> None:
-    for radius, width in ((238, 6), (196, 3), (120, 4), (40, 5)):
+    outer = 198
+    for radius, width in ((outer, 6), (outer - 16, 2), (54, 4), (36, 2)):
         draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=line, width=width)
     for i in range(24):
-        angle = i * (math.pi / 12)
-        inner = 120 if i % 2 == 0 else 196
-        outer = 238
-        x1, y1 = cx + math.cos(angle) * inner, cy + math.sin(angle) * inner
-        x2, y2 = cx + math.cos(angle) * outer, cy + math.sin(angle) * outer
-        draw.line((x1, y1, x2, y2), fill=line, width=4 if i % 2 == 0 else 2)
-    for i in range(12):
-        angle = i * (math.pi / 6) + math.pi / 12
-        x1, y1 = cx + math.cos(angle) * 40, cy + math.sin(angle) * 40
-        x2, y2 = cx + math.cos(angle) * 120, cy + math.sin(angle) * 120
-        draw.line((x1, y1, x2, y2), fill=line, width=2)
-    draw.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=tint)
+        angle = i * (math.pi / 12) - math.pi / 2
+        bx = cx + math.cos(angle) * (outer - 8)
+        by = cy + math.sin(angle) * (outer - 8)
+        draw.ellipse((bx - 2.2, by - 2.2, bx + 2.2, by + 2.2), fill=line)
+    for i in range(8):
+        angle = i * math.pi / 4 + math.pi / 8
+        draw.line(
+            (
+                cx + math.cos(angle) * 54,
+                cy + math.sin(angle) * 54,
+                cx + math.cos(angle) * (outer - 22),
+                cy + math.sin(angle) * (outer - 22),
+            ),
+            fill=line,
+            width=2,
+        )
+
+    def bezier(p0, p1, p2, p3, steps=18):
+        points = []
+        for step in range(steps + 1):
+            t = step / steps
+            mt = 1 - t
+            x = mt**3 * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t**3 * p3[0]
+            y = mt**3 * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t**3 * p3[1]
+            points.append((x, -y))
+        return points
+
+    petal = bezier((0, 48), (-24, 82), (-20, 132), (0, 172)) + bezier((0, 172), (20, 132), (24, 82), (0, 48))[1:]
+    for i in range(8):
+        angle = i * math.pi / 4
+        points = [
+            (cx + x * math.cos(angle) - y * math.sin(angle), cy + x * math.sin(angle) + y * math.cos(angle))
+            for x, y in petal
+        ]
+        draw.line(points + [points[0]], fill=line, width=4, joint="curve")
+        draw.line(
+            (
+                cx + math.sin(angle) * 52,
+                cy - math.cos(angle) * 52,
+                cx + math.sin(angle) * 154,
+                cy - math.cos(angle) * 154,
+            ),
+            fill=line,
+            width=1,
+        )
+    draw.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=line)
 
 
 def draw_cover(food: dict) -> None:
