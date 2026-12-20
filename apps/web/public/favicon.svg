@@ -1,9 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Odisha Food">
 	<rect width="128" height="128" rx="28" fill="#8c3b2a"/>
-	<g fill="none" stroke="#f6ebd6" stroke-width="5" stroke-linecap="round">
-		<circle cx="64" cy="64" r="44"/>
-		<circle cx="64" cy="64" r="28" stroke-width="3"/>
-		<circle cx="64" cy="64" r="10" fill="#f6ebd6" stroke="none"/>
-		<path d="M64 20v20M64 88v20M20 64h20M88 64h20M33 33l14 14M81 81l14 14M95 33 81 47M47 81 33 95"/>
+	<g transform="translate(64 64)">
+		<g fill="#f6ebd6">
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(45)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(90)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(135)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(180)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(225)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(270)"/>
+			<path d="M0 -45 C 8 -34 9 -20 0 -11 C -9 -20 -8 -34 0 -45 Z" transform="rotate(315)"/>
+		</g>
+		<circle r="45" fill="none" stroke="#f6ebd6" stroke-width="5"/>
+		<circle r="36" fill="none" stroke="#f6ebd6" stroke-width="1.5" opacity="0.5"/>
+		<circle r="14" fill="#8c3b2a" stroke="#f6ebd6" stroke-width="4"/>
+		<circle r="4.5" fill="#f6ebd6"/>
 	</g>
 </svg>

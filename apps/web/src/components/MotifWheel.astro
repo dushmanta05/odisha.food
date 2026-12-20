@@ -3,39 +3,59 @@ interface Props {
 	class?: string;
 }
 const { class: className = '' } = Astro.props;
-const spokes = Array.from({ length: 24 }, (_, index) => {
-	const angle = (index * Math.PI) / 12;
-	const inner = index % 2 === 0 ? 50 : 76;
+
+const petals = Array.from({ length: 8 }, (_, index) => index * 45);
+const rays = Array.from({ length: 8 }, (_, index) => index * 45 + 22.5);
+const beads = Array.from({ length: 24 }, (_, index) => {
+	const angle = (index * Math.PI) / 12 - Math.PI / 2;
 	return {
-		x1: 100 + Math.cos(angle) * inner,
-		y1: 100 + Math.sin(angle) * inner,
-		x2: 100 + Math.cos(angle) * 96,
-		y2: 100 + Math.sin(angle) * 96,
-		width: index % 2 === 0 ? 3 : 2
+		cx: 120 + Math.cos(angle) * 107.5,
+		cy: 120 + Math.sin(angle) * 107.5
 	};
 });
 ---
 
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 200 200"
+	viewBox="0 0 240 240"
 	fill="none"
 	stroke="currentColor"
 	class={className}
 	aria-hidden="true"
 >
-	<circle cx="100" cy="100" r="96" stroke-width="3"></circle>
-	<circle cx="100" cy="100" r="76" stroke-width="2"></circle>
-	<circle cx="100" cy="100" r="50" stroke-width="3"></circle>
-	{spokes.map((spoke) => (
-		<line
-			x1={spoke.x1}
-			y1={spoke.y1}
-			x2={spoke.x2}
-			y2={spoke.y2}
-			stroke-width={spoke.width}
-			stroke-linecap="round"
-		/>
-	))}
-	<circle cx="100" cy="100" r="14" fill="currentColor" stroke="none"></circle>
+	<circle cx="120" cy="120" r="112" stroke-width="4.5"></circle>
+	<circle cx="120" cy="120" r="102" stroke-width="1.4" opacity="0.6"></circle>
+	<g fill="currentColor" stroke="none" opacity="0.72">
+		{beads.map((bead) => (
+			<circle cx={bead.cx} cy={bead.cy} r="1.7"></circle>
+		))}
+	</g>
+
+	<g>
+		{rays.map((angle) => (
+			<line
+				x1="120"
+				y1="87"
+				x2="120"
+				y2="27"
+				stroke-width="1.5"
+				opacity="0.55"
+				transform={`rotate(${angle} 120 120)`}
+				stroke-linecap="round"
+			/>
+		))}
+	</g>
+
+	<g fill="currentColor" fill-opacity="0.1" stroke-width="2.1" stroke-linejoin="round">
+		{petals.map((angle) => (
+			<g transform={`rotate(${angle} 120 120)`}>
+				<path d="M120 88 C111 69 110 45 120 25 C130 45 129 69 120 88 Z"></path>
+				<line x1="120" y1="82" x2="120" y2="35" stroke-width="1.1" opacity="0.6"></line>
+			</g>
+		))}
+	</g>
+
+	<circle cx="120" cy="120" r="32" stroke-width="3"></circle>
+	<circle cx="120" cy="120" r="22" stroke-width="1.4" opacity="0.7"></circle>
+	<circle cx="120" cy="120" r="7.5" fill="currentColor" stroke="none"></circle>
 </svg>

@@ -137,7 +137,7 @@ const jsonLd = [
 						<li>
 							<a
 								href={paths.ingredient(ingredient.slug)}
-								class="group block h-full rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+								class="card-ingredient group block h-full p-5"
 							>
 								<p class="text-[11px] font-semibold tracking-[0.16em] text-terracotta-dark uppercase">
 									{INGREDIENT_TYPE_LABELS[ingredient.type]}
@@ -168,7 +168,7 @@ const jsonLd = [
 						<li>
 							<a
 								href={paths.festival(festival.slug)}
-								class="group block h-full rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
+								class="card-festival group flex h-full flex-col p-5"
 							>
 								<div class="flex flex-wrap items-center gap-3">
 									<h3 class="font-display text-2xl font-semibold text-ink group-hover:text-terracotta-dark">

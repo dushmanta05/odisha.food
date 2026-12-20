@@ -84,10 +84,7 @@ const sections = [
 				</h2>
 				<div class="mt-5 grid gap-4 sm:grid-cols-2">
 					{sections.map((section) => (
-						<a
-							href={section.href}
-							class="group rounded-3xl border border-line bg-paper-soft p-5 transition hover:-translate-y-0.5 hover:border-terracotta hover:shadow-md"
-						>
+						<a href={section.href} class="card-category group block p-5">
 							<h3 class="font-display text-xl font-semibold text-ink group-hover:text-terracotta-dark">
 								{section.title}
 							</h3>
@@ -121,7 +118,7 @@ const sections = [
 		</div>
 
 		<aside class="lg:sticky lg:top-24">
-			<section class="rounded-3xl border border-line bg-paper-soft p-6">
+			<section class="panel p-6">
 				<span
 					class="flex size-14 items-center justify-center rounded-full bg-terracotta text-cream"
 					aria-hidden="true"
