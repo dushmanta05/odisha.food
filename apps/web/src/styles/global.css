@@ -146,111 +146,49 @@ summary,
 }
 
 @layer components {
-	.card-food {
+	.card-food,
+	.card-district,
+	.card-ingredient,
+	.card-festival,
+	.card-category {
 		background-color: var(--color-paper-soft);
-		border-radius: 2rem;
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-line) 78%, transparent),
-			0 14px 30px -24px rgb(42 33 25 / 0.4);
+		border: 1px solid color-mix(in srgb, var(--color-line) 88%, transparent);
+		border-radius: 1.25rem;
 		transition:
-			transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-			box-shadow 0.35s ease;
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.card-food,
+	.card-district {
+		overflow: hidden;
 	}
 
 	.card-food:hover,
-	.card-food:focus-within {
-		transform: translateY(-4px);
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-terracotta) 58%, transparent),
-			0 28px 46px -26px color-mix(in srgb, var(--color-maroon) 55%, transparent);
-	}
-
-	.card-district {
-		background-color: var(--color-paper-soft);
-		border-radius: 1.25rem;
-		box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-line) 72%, transparent);
-		transition:
-			transform 0.25s ease,
-			box-shadow 0.25s ease;
-	}
-
+	.card-food:focus-within,
 	.card-district:hover,
-	.card-district:focus-visible {
-		transform: translateY(-3px);
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-terracotta) 55%, transparent),
-			0 16px 28px -20px color-mix(in srgb, var(--color-maroon) 45%, transparent);
-	}
-
-	.card-ingredient {
-		background-color: color-mix(in srgb, var(--color-paper-soft) 45%, transparent);
-		border: 1px dashed color-mix(in srgb, var(--color-line) 95%, transparent);
-		border-radius: 1.5rem;
-		transition:
-			transform 0.25s ease,
-			border-color 0.25s ease,
-			background-color 0.25s ease,
-			box-shadow 0.25s ease;
-	}
-
+	.card-district:focus-visible,
 	.card-ingredient:hover,
-	.card-ingredient:focus-visible {
-		transform: translateY(-2px);
-		border-style: solid;
-		border-color: color-mix(in srgb, var(--color-ochre) 75%, var(--color-terracotta));
-		background-color: var(--color-paper-soft);
-		box-shadow: 0 14px 26px -22px rgb(42 33 25 / 0.45);
-	}
-
-	.card-festival {
-		background-color: var(--color-paper-soft);
-		border: 1px solid color-mix(in srgb, var(--color-line) 78%, transparent);
-		border-left: 4px solid color-mix(in srgb, var(--color-ochre) 82%, var(--color-terracotta));
-		border-radius: 1.75rem 0.75rem 1.75rem 0.75rem;
-		transition:
-			transform 0.25s ease,
-			border-color 0.25s ease,
-			box-shadow 0.25s ease;
-	}
-
+	.card-ingredient:focus-visible,
 	.card-festival:hover,
-	.card-festival:focus-visible {
-		transform: translateX(4px);
-		border-color: color-mix(in srgb, var(--color-terracotta) 48%, var(--color-line));
-		box-shadow: 0 16px 26px -22px color-mix(in srgb, var(--color-maroon) 45%, transparent);
-	}
-
-	.card-category {
-		background-color: color-mix(in srgb, var(--color-paper-soft) 40%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
-		border-radius: 0.95rem;
-		transition:
-			transform 0.25s ease,
-			border-color 0.25s ease,
-			background-color 0.25s ease,
-			box-shadow 0.25s ease;
-	}
-
+	.card-festival:focus-visible,
 	.card-category:hover,
 	.card-category:focus-visible {
-		transform: translateY(-2px);
-		border-color: color-mix(in srgb, var(--color-ochre) 68%, var(--color-line));
-		background-color: var(--color-paper-soft);
-		box-shadow: 0 12px 22px -20px rgb(42 33 25 / 0.4);
+		border-color: color-mix(in srgb, var(--color-terracotta) 45%, var(--color-line));
+		box-shadow: 0 10px 24px -18px rgb(42 33 25 / 0.32);
 	}
 
 	.panel {
 		background-color: var(--color-paper-soft);
-		border: 1px solid color-mix(in srgb, var(--color-line) 76%, transparent);
-		border-radius: 1.25rem;
+		border: 1px solid color-mix(in srgb, var(--color-line) 82%, transparent);
+		border-radius: 1rem;
 		padding: 1.25rem;
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 	}
 
 	.step-card {
-		background-color: color-mix(in srgb, var(--color-paper-soft) 68%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-line) 72%, transparent);
-		border-radius: 1.25rem;
+		background-color: color-mix(in srgb, var(--color-paper-soft) 72%, transparent);
+		border: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
+		border-radius: 1rem;
 	}
 }
 
