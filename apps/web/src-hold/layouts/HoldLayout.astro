@@ -1,7 +1,7 @@
 ---
 import MotifWheel from '../../src/components/MotifWheel.astro';
 import { organizationSchema, serializeJsonLd, truncate } from '../../src/lib/seo';
-import { AUTHOR, AUTHOR_EMAIL_URL } from '../../src/lib/site';
+import { AUTHOR, AUTHOR_EMAIL_URL, BRAND_INSTAGRAM } from '../../src/lib/site';
 import '../../src/styles/global.css';
 
 interface Props {
@@ -67,12 +67,12 @@ const year = new Date().getFullYear();
 					</span>
 				</a>
 				<a
-					href={AUTHOR.instagramUrl}
+					href={BRAND_INSTAGRAM.url}
 					target="_blank"
 					rel="noopener"
 					class="text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-dark"
 				>
-					@{AUTHOR.instagramHandle} ↗
+					@{BRAND_INSTAGRAM.handle} ↗
 				</a>
 			</div>
 		</header>

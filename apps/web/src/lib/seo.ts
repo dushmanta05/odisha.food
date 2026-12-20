@@ -1,6 +1,6 @@
 import { CATEGORY_LABELS, REGION_LABELS } from './labels';
 import type { Festival, Food, Ingredient } from './normalize';
-import { AUTHOR } from './site';
+import { AUTHOR, BRAND_INSTAGRAM } from './site';
 import { paths } from './urls';
 
 export const SITE_NAME = 'Odisha Food';
@@ -67,7 +67,7 @@ export function organizationSchema(site: URL | string | undefined) {
 			name: AUTHOR.name,
 			url: AUTHOR.website
 		},
-		sameAs: [AUTHOR.website, AUTHOR.instagramUrl]
+		sameAs: [AUTHOR.website, BRAND_INSTAGRAM.url]
 	};
 }
 

@@ -1,12 +1,12 @@
 ---
 import IkatDivider from '../../src/components/IkatDivider.astro';
 import MotifWheel from '../../src/components/MotifWheel.astro';
-import { AUTHOR, AUTHOR_EMAIL_URL } from '../../src/lib/site';
+import { AUTHOR, AUTHOR_EMAIL_URL, BRAND_INSTAGRAM } from '../../src/lib/site';
 import HoldLayout from '../layouts/HoldLayout.astro';
 
 const site = Astro.site ?? new URL('https://odisha.food');
 const description =
-	'A living atlas of Odia cuisine is on its way — dishes, sweets, Odia and local names, ingredients, districts, festivals and preparation. Built by Dushmanta. Follow @dushmanta05 on Instagram for updates.';
+	'A living atlas of Odia cuisine is on its way — dishes, sweets, Odia and local names, ingredients, districts, festivals and preparation. Built by Dushmanta. Follow @odishafood.ig on Instagram for updates.';
 const websiteJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
@@ -26,13 +26,13 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 >
 	<section class="relative overflow-hidden">
 		<div
-			class="pointer-events-none absolute -top-24 -right-24 size-[420px] text-ochre/12 sm:size-[520px]"
+			class="pointer-events-none absolute -top-24 -right-24 hidden size-[520px] text-ochre/12 lg:block"
 			aria-hidden="true"
 		>
 			<MotifWheel class="size-full" />
 		</div>
 		<div
-			class="pointer-events-none absolute -bottom-32 -left-28 size-[360px] text-terracotta/10"
+			class="pointer-events-none absolute -bottom-32 -left-28 hidden size-[360px] text-terracotta/10 lg:block"
 			aria-hidden="true"
 		>
 			<MotifWheel class="size-full" />
@@ -61,12 +61,12 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 
 			<div class="mt-10 flex flex-wrap justify-center gap-3">
 				<a
-					href={AUTHOR.instagramUrl}
+					href={BRAND_INSTAGRAM.url}
 					target="_blank"
 					rel="noopener"
 					class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
 				>
-					Follow on Instagram · @{AUTHOR.instagramHandle}
+					Follow on Instagram · @{BRAND_INSTAGRAM.handle}
 				</a>
 				<a
 					href={AUTHOR_EMAIL_URL}
@@ -97,16 +97,6 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 						class="text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
 					>
 						dush.in ↗
-					</a>
-				</li>
-				<li>
-					<a
-						href={AUTHOR.instagramUrl}
-						target="_blank"
-						rel="noopener"
-						class="text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
-					>
-						Instagram @{AUTHOR.instagramHandle} ↗
 					</a>
 				</li>
 				<li>

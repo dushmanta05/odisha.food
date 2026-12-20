@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, AUTHOR_EMAIL_URL } from '../lib/site';
+import { AUTHOR, AUTHOR_EMAIL_URL, BRAND_INSTAGRAM } from '../lib/site';
 import IkatDivider from './IkatDivider.astro';
 import MotifWheel from './MotifWheel.astro';
 
@@ -65,12 +65,12 @@ const archive = [
 				))}
 				<li>
 					<a
-						href={AUTHOR.instagramUrl}
+						href={BRAND_INSTAGRAM.url}
 						target="_blank"
 						rel="noopener"
 						class="transition-colors hover:text-ochre"
 					>
-						Instagram · @{AUTHOR.instagramHandle}
+						Instagram · @{BRAND_INSTAGRAM.handle}
 					</a>
 				</li>
 			</ul>
