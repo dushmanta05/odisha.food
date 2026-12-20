@@ -52,7 +52,7 @@
 </script>
 
 <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-	<div class="relative overflow-hidden rounded-3xl border border-line bg-[#f1e7d4] p-2 sm:p-4">
+	<div class="relative overflow-hidden rounded-xl border border-line bg-[#f1e7d4] p-2 sm:p-4">
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			viewBox={geo.viewBox}
@@ -122,7 +122,7 @@
 	</div>
 
 	<div class="flex flex-col gap-5">
-		<div class="min-h-32 rounded-3xl border border-line bg-paper-soft p-6" aria-live="polite">
+		<div class="min-h-32 rounded-xl border border-line bg-paper-soft p-6" aria-live="polite">
 			{#if active}
 				<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
 					{activeRegion}

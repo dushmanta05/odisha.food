@@ -202,7 +202,7 @@
 		<div
 			class={pageMode
 				? 'mt-8'
-				: 'absolute top-full right-0 left-0 z-30 mt-3 rounded-3xl border border-line bg-paper-soft p-2 shadow-xl'}
+				: 'absolute top-full right-0 left-0 z-30 mt-3 rounded-xl border border-line bg-paper-soft p-2 shadow-xl'}
 		>
 			{#if pageMode}
 				<p class="mb-3 px-2 text-sm text-ink-soft">
@@ -215,7 +215,7 @@
 					<li>
 						<a
 							href={result.url}
-							class="block rounded-2xl px-4 py-3 transition-colors hover:bg-paper-deep/70 focus-visible:bg-paper-deep/70"
+							class="block rounded-xl px-4 py-3 transition-colors hover:bg-paper-deep/70 focus-visible:bg-paper-deep/70"
 						>
 							<span class="font-display text-lg leading-snug font-semibold text-ink">
 								{result.title}

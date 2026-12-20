@@ -153,7 +153,7 @@ summary,
 	.card-category {
 		background-color: var(--color-paper-soft);
 		border: 1px solid color-mix(in srgb, var(--color-line) 88%, transparent);
-		border-radius: 1.25rem;
+		border-radius: 0.75rem;
 		transition:
 			border-color 0.2s ease,
 			box-shadow 0.2s ease;
@@ -181,14 +181,14 @@ summary,
 	.panel {
 		background-color: var(--color-paper-soft);
 		border: 1px solid color-mix(in srgb, var(--color-line) 82%, transparent);
-		border-radius: 1rem;
+		border-radius: 0.75rem;
 		padding: 1.25rem;
 	}
 
 	.step-card {
 		background-color: color-mix(in srgb, var(--color-paper-soft) 72%, transparent);
 		border: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
-		border-radius: 1rem;
+		border-radius: 0.75rem;
 	}
 }
 

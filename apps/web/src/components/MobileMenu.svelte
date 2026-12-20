@@ -68,7 +68,7 @@
 		<nav
 			id="mobile-menu"
 			aria-label="Mobile"
-			class="absolute inset-x-0 top-full z-40 rounded-b-3xl border-b border-line bg-paper shadow-[0_28px_50px_-24px_rgba(42,33,25,0.45)] md:hidden"
+			class="absolute inset-x-0 top-full z-40 rounded-b-xl border-b border-line bg-paper shadow-[0_28px_50px_-24px_rgba(42,33,25,0.45)] md:hidden"
 		>
 			<ul class="mx-auto grid max-w-6xl gap-1 px-4 py-4 sm:px-8">
 				{#each links as link (link.href)}
@@ -77,7 +77,7 @@
 							href={link.href}
 							aria-current={isActive(link.href) ? 'page' : undefined}
 							onclick={() => (open = false)}
-							class="flex items-center justify-between rounded-2xl px-4 py-3 font-display text-lg font-semibold transition-colors {isActive(
+							class="flex items-center justify-between rounded-xl px-4 py-3 font-display text-lg font-semibold transition-colors {isActive(
 								link.href
 							)
 								? 'bg-terracotta/10 text-terracotta-dark'

@@ -123,10 +123,10 @@ const jsonLd = [
 							alt={`${food.name}${food.nameOdia ? ` (${food.nameOdia})` : ''}`}
 							loading="eager"
 							sizes="(min-width: 1024px) 560px, 100vw"
-							class="aspect-[3/2] w-full rounded-3xl border border-line object-cover shadow-sm"
+							class="aspect-[3/2] w-full rounded-xl border border-line object-cover shadow-sm"
 						/>
 					) : (
-						<div class="flex aspect-[3/2] w-full items-center justify-center rounded-3xl border border-line bg-paper-deep text-terracotta/40">
+						<div class="flex aspect-[3/2] w-full items-center justify-center rounded-xl border border-line bg-paper-deep text-terracotta/40">
 							<MotifWheel class="size-28" />
 						</div>
 					)}
@@ -173,7 +173,7 @@ const jsonLd = [
 											src={step.image}
 											alt={`${food.name} — step ${step.number}`}
 											sizes="(min-width: 640px) 384px, 100vw"
-											class="mt-4 aspect-[4/3] w-full max-w-sm rounded-2xl border border-line object-cover"
+											class="mt-4 aspect-[4/3] w-full max-w-sm rounded-xl border border-line object-cover"
 										/>
 									)}
 								</div>
@@ -192,7 +192,7 @@ const jsonLd = [
 								src={image}
 								alt={`${food.name} — image ${index + 1}`}
 								sizes="(min-width: 640px) 50vw, 100vw"
-								class="aspect-[4/3] w-full rounded-2xl border border-line object-cover"
+								class="aspect-[4/3] w-full rounded-xl border border-line object-cover"
 							/>
 						))}
 					</div>
