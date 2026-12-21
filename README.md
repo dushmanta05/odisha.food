@@ -19,7 +19,8 @@ pnpm cms:up
 pnpm dev
 ```
 
-- Web dev server: <http://localhost:4321>
+- Web dev server: <http://localhost:4300> (port from `DEV_PORT`; default 4300)
+- Built-site preview: <http://localhost:4301> (port from `PREVIEW_PORT`; default 4301)
 - PocketBase admin: <http://127.0.0.1:5050/_/> (create the first superuser on first run; see `apps/cms/README.md`)
 - Stop CMS: `pnpm cms:down`
 

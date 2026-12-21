@@ -81,8 +81,20 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 
 	<IkatDivider class="mx-auto h-3 w-56 text-terracotta/35" />
 
-	<section class="mx-auto max-w-xl px-5 pt-10 pb-20 sm:px-8">
-		<div class="panel p-6 sm:p-8">
+	<section class="relative mx-auto max-w-xl overflow-hidden px-5 pt-10 pb-20 sm:px-8">
+		<div
+			class="pointer-events-none absolute -top-24 -right-20 size-[300px] text-ochre/10 lg:hidden"
+			aria-hidden="true"
+		>
+			<MotifWheel class="size-full" />
+		</div>
+		<div
+			class="pointer-events-none absolute -bottom-24 -left-20 size-[260px] text-terracotta/10 lg:hidden"
+			aria-hidden="true"
+		>
+			<MotifWheel class="size-full" />
+		</div>
+		<div class="panel relative p-6 sm:p-8">
 			<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Built by</p>
 			<h2 class="font-display mt-2 text-2xl font-semibold text-ink">{AUTHOR.name}</h2>
 			<p class="mt-2 text-sm leading-relaxed text-ink-soft">

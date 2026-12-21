@@ -8,6 +8,7 @@
 	},
 	"scripts": {
 		"dev": "pnpm --filter web dev",
+		"preview": "node scripts/preview-web.mjs",
 		"build": "pnpm -r --if-present run build",
 		"check": "pnpm -r --if-present run check",
 		"lint": "prettier --check . && eslint .",

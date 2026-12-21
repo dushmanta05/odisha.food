@@ -5,11 +5,11 @@ Static Astro 6 site with Svelte 5 islands, Tailwind CSS v4 and self-hosted Fraun
 ## Commands
 
 ```sh
-pnpm dev          # dev server on http://localhost:4321 (proxies /api to PocketBase)
+pnpm dev          # dev server on http://localhost:4300 (DEV_PORT; proxies /api to PocketBase)
 pnpm check        # astro check
 pnpm test         # vitest unit tests
 pnpm build        # astro build + Pagefind index + dist verification
-pnpm preview      # serve dist/ with the same /api proxy
+pnpm preview      # serve dist/ on PREVIEW_PORT (default 4301) with the /api proxy
 ```
 
 Root shortcuts: `pnpm dev`, `pnpm build`, `pnpm check`, `pnpm test`.
