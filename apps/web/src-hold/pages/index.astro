@@ -6,21 +6,21 @@ import HoldLayout from '../layouts/HoldLayout.astro';
 
 const site = Astro.site ?? new URL('https://odisha.food');
 const description =
-	'A coming-soon home for Odia dishes and sweets — their stories, Odia and local names and ingredients, celebrating the flavours and heritage of Odia cuisine. Built by Dushmanta. Follow @odishafood.ig on Instagram for updates.';
+	'A living atlas celebrating the flavours and heritage of Odia cuisine - dishes, sweets, Odia and local names and ingredients. Coming soon at odisha.food. Follow @odishafood.ig on Instagram for updates.';
 const websiteJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
 	name: 'Odisha Food',
 	url: site.toString(),
 	description:
-		'Celebrating the flavours and heritage of Odia cuisine: dishes, sweets, local names and ingredients.',
+		'A living atlas celebrating the flavours and heritage of Odia cuisine: dishes, sweets, local names and ingredients.',
 	inLanguage: 'en'
 };
 const teasers = ['Dishes & sweets', 'Odia & local names', 'Ingredients'];
 ---
 
 <HoldLayout
-	title="Odisha Food — Coming Soon | A heritage atlas of Odia cuisine"
+	title="Odisha Food - Coming Soon | A heritage atlas of Odia cuisine"
 	description={description}
 	jsonLd={[websiteJsonLd]}
 >
@@ -55,8 +55,8 @@ const teasers = ['Dishes & sweets', 'Odia & local names', 'Ingredients'];
 				Odisha Food is on its way.
 			</h1>
 			<p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
-				Celebrating the flavours and heritage of Odia cuisine — dishes, sweets, Odia and local
-				names, and ingredients — gathered in one place.
+				A living atlas celebrating the flavours and heritage of Odia cuisine - dishes, sweets, Odia
+				and local names, and ingredients, gathered in one place.
 			</p>
 
 			<div class="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-2.5">
@@ -121,7 +121,7 @@ const teasers = ['Dishes & sweets', 'Odia & local names', 'Ingredients'];
 				<p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">Built by</p>
 				<h2 class="font-display mt-2 text-2xl font-semibold text-ink">{AUTHOR.name}</h2>
 				<p class="mt-2 text-sm leading-relaxed text-ink-soft">
-					Odisha Food is being built and edited by {AUTHOR.name} — documenting Odia food heritage
+					Odisha Food is being built and edited by {AUTHOR.name} - documenting Odia food heritage
 					one dish at a time.
 				</p>
 				<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">

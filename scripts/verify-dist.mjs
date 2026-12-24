@@ -59,6 +59,7 @@ const requiredFiles = [
 	'og-default.png',
 	'favicon.svg'
 ];
+if (HOLD) requiredFiles.push('og-coming-soon.png');
 if (!HOLD) requiredFiles.push('pagefind/pagefind.js');
 
 for (const required of requiredFiles) {
@@ -171,6 +172,9 @@ if (HOLD) {
 	if (home.includes('dushbehera05@gmail.com') || home.toLowerCase().includes('mailto:')) {
 		fail('hold home must not include an email address');
 	}
+	if (!home.includes('og-coming-soon.png')) fail('hold home must use og-coming-soon.png');
+	if (home.includes('—') || home.includes('–'))
+		fail('hold home must use hyphens instead of long dashes');
 	if (htmlFiles.length > 2)
 		fail(`hold build should only produce home + 404, found ${htmlFiles.length} HTML files`);
 } else {
