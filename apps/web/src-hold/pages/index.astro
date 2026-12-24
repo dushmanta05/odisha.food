@@ -6,17 +6,17 @@ import HoldLayout from '../layouts/HoldLayout.astro';
 
 const site = Astro.site ?? new URL('https://odisha.food');
 const description =
-	'A living atlas of Odia cuisine is on its way — dishes, sweets, Odia and local names, ingredients, districts, festivals and preparation. Built by Dushmanta. Follow @odishafood.ig on Instagram for updates.';
+	'A coming-soon home for Odia dishes and sweets — their stories, Odia and local names, ingredients and step-by-step preparations, celebrating the flavours and heritage of Odia cuisine. Built by Dushmanta. Follow @odishafood.ig on Instagram for updates.';
 const websiteJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
 	name: 'Odisha Food',
 	url: site.toString(),
 	description:
-		'A living atlas of Odia cuisine: dishes, sweets, local names, ingredients, districts and festivals.',
+		'Celebrating the flavours and heritage of Odia cuisine: dishes, sweets, local names, ingredients and recipes.',
 	inLanguage: 'en'
 };
-const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Festival foods'];
+const teasers = ['Dishes & sweets', 'Odia & local names', 'Ingredients', 'Step-by-step recipes'];
 ---
 
 <HoldLayout
@@ -55,8 +55,8 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 				Odisha Food is on its way.
 			</h1>
 			<p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
-				A living atlas of Odia dishes and sweets — their stories, Odia and local names, ingredients,
-				districts, festivals and step-by-step preparations — gathered in one place.
+				Celebrating the flavours and heritage of Odia cuisine — dishes, sweets, Odia and local
+				names, ingredients and step-by-step preparations — gathered in one place.
 			</p>
 
 			<div class="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
