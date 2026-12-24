@@ -168,6 +168,9 @@ if (HOLD) {
 	const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 	if (!home.includes('odishafood.ig')) fail('hold home is missing the Instagram handle');
 	if (!home.includes('dush.in')) fail('hold home is missing the builder website');
+	if (home.includes('dushbehera05@gmail.com') || home.toLowerCase().includes('mailto:')) {
+		fail('hold home must not include an email address');
+	}
 	if (htmlFiles.length > 2)
 		fail(`hold build should only produce home + 404, found ${htmlFiles.length} HTML files`);
 } else {

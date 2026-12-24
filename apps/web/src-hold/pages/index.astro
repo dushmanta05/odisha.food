@@ -1,7 +1,7 @@
 ---
 import IkatDivider from '../../src/components/IkatDivider.astro';
 import MotifWheel from '../../src/components/MotifWheel.astro';
-import { AUTHOR, AUTHOR_EMAIL_URL, BRAND_INSTAGRAM } from '../../src/lib/site';
+import { AUTHOR, BRAND_INSTAGRAM } from '../../src/lib/site';
 import HoldLayout from '../layouts/HoldLayout.astro';
 
 const site = Astro.site ?? new URL('https://odisha.food');
@@ -71,7 +71,7 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 				))}
 			</div>
 
-			<div class="mt-10 flex flex-wrap justify-center gap-3">
+			<div class="mt-10 flex justify-center">
 				<a
 					href={BRAND_INSTAGRAM.url}
 					target="_blank"
@@ -79,12 +79,6 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 					class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition hover:bg-terracotta-dark"
 				>
 					Follow on Instagram · @{BRAND_INSTAGRAM.handle}
-				</a>
-				<a
-					href={AUTHOR_EMAIL_URL}
-					class="inline-flex items-center gap-2 rounded-full border border-line bg-paper-soft px-6 py-3 text-sm font-semibold text-ink transition hover:border-terracotta hover:text-terracotta-dark"
-				>
-					Say hello
 				</a>
 			</div>
 			<p class="mt-5 text-xs text-ink-faint">Launching soon at odisha.food</p>
@@ -109,14 +103,6 @@ const teasers = ['Dishes & sweets', 'All 30 districts', 'Local ingredients', 'Fe
 						class="text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
 					>
 						dush.in ↗
-					</a>
-				</li>
-				<li>
-					<a
-						href={AUTHOR_EMAIL_URL}
-						class="break-all text-terracotta underline decoration-terracotta/30 underline-offset-4 hover:text-terracotta-dark"
-					>
-						{AUTHOR.email}
 					</a>
 				</li>
 			</ul>
