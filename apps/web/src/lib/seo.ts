@@ -53,7 +53,10 @@ export function breadcrumbSchema(items: Crumb[], site: URL | string | undefined)
 	};
 }
 
-export function organizationSchema(site: URL | string | undefined) {
+export function organizationSchema(
+	site: URL | string | undefined,
+	description = DEFAULT_DESCRIPTION
+) {
 	const base = new URL(site ? site.toString() : 'https://odisha.food');
 	return {
 		'@context': 'https://schema.org',
@@ -61,7 +64,7 @@ export function organizationSchema(site: URL | string | undefined) {
 		name: SITE_NAME,
 		url: base.toString(),
 		logo: new URL('/favicon.svg', base).toString(),
-		description: DEFAULT_DESCRIPTION,
+		description,
 		founder: {
 			'@type': 'Person',
 			name: AUTHOR.name,

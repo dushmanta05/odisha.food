@@ -16,7 +16,10 @@ const site = Astro.site ?? new URL('https://odisha.food');
 const canonical = new URL(Astro.url.pathname, site).toString();
 const metaDescription = truncate(description);
 const imageUrl = new URL('/og-default.png', site).toString();
-const schemas = [organizationSchema(site), ...jsonLd];
+const schemas = [
+	organizationSchema(site, 'Celebrating the flavours and heritage of Odia cuisine.'),
+	...jsonLd
+];
 const year = new Date().getFullYear();
 ---
 
